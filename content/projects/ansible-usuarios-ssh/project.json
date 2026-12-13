@@ -1,0 +1,46 @@
+{
+  "status": "published",
+  "featured": false,
+  "order": 6,
+  "category": "automacao",
+  "date": "",
+  "title": {
+    "pt": "Provisionamento de usuários Linux com Ansible e chaves SSH",
+    "en": "Linux user provisioning with Ansible and SSH keys"
+  },
+  "description": {
+    "pt": "Playbooks para criar, alterar e remover usuários em servidores Linux, com grupo, shell, senha e implantação de chave pública padronizados.",
+    "en": "Playbooks to create, modify and remove users on Linux servers, with standardized group, shell, password and public key deployment."
+  },
+  "seo": {
+    "title": {
+      "pt": "",
+      "en": ""
+    },
+    "description": {
+      "pt": "",
+      "en": ""
+    }
+  },
+  "technologies": [
+    "Ansible",
+    "Linux",
+    "SSH"
+  ],
+  "cover": {
+    "file": "images/arquitetura.png",
+    "fit": "contain",
+    "alt": {
+      "pt": "Diagrama: o controller Ansible provisiona usuários e chaves SSH nos servidores Linux",
+      "en": "Diagram: the Ansible controller provisions users and SSH keys on Linux servers"
+    },
+    "caption": {
+      "pt": "Diagrama da solução.",
+      "en": "Solution diagram."
+    }
+  },
+  "gallery": [],
+  "github": "https://github.com/LucasBernardino-11/Ansible-addUser-sshKey",
+  "links": [],
+  "documentation": []
+}

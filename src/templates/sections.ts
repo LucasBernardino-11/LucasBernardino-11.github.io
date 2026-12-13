@@ -118,7 +118,10 @@ export function projectsIndex(ctx: Ctx): string {
       : '';
   // Observabilidade primeiro
   const sorted: Project[] = [...c.projects].sort(
-    (a, b) => Number(b.category === 'observabilidade') - Number(a.category === 'observabilidade') || a.order - b.order,
+    (a, b) =>
+      Number(b.featured) - Number(a.featured) ||
+      Number(b.category === 'observabilidade') - Number(a.category === 'observabilidade') ||
+      a.order - b.order,
   );
   return `
 <section class="section page-top" aria-labelledby="page-title">

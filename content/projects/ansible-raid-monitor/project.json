@@ -1,0 +1,49 @@
+{
+  "status": "published",
+  "featured": false,
+  "order": 4,
+  "category": "observabilidade",
+  "date": "",
+  "title": {
+    "pt": "Monitoramento de RAID HP e Dell com Ansible",
+    "en": "HP and Dell RAID monitoring with Ansible"
+  },
+  "description": {
+    "pt": "Playbook que detecta o fabricante da controladora em cada servidor, coleta o estado de arrays e discos e gera um relatório HTML consolidado do parque.",
+    "en": "Playbook that detects each server's RAID controller vendor, collects array and disk status and generates a consolidated HTML report for the whole fleet."
+  },
+  "seo": {
+    "title": {
+      "pt": "",
+      "en": ""
+    },
+    "description": {
+      "pt": "",
+      "en": ""
+    }
+  },
+  "technologies": [
+    "Ansible",
+    "HP Smart Array",
+    "Dell MegaRAID",
+    "MegaCli",
+    "ssacli",
+    "HTML"
+  ],
+  "cover": {
+    "file": "images/arquitetura.png",
+    "fit": "contain",
+    "alt": {
+      "pt": "Diagrama: Ansible coleta dados de controladoras HP e Dell e gera um relatório HTML",
+      "en": "Diagram: Ansible collects data from HP and Dell controllers and generates an HTML report"
+    },
+    "caption": {
+      "pt": "Diagrama da solução.",
+      "en": "Solution diagram."
+    }
+  },
+  "gallery": [],
+  "github": "https://github.com/LucasBernardino-11/Ansible-Raid-Monitor",
+  "links": [],
+  "documentation": []
+}

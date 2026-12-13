@@ -647,3 +647,7 @@ main:focus { outline: none; }
   .js [data-reveal] { opacity: 1; transform: none; }
 }
 @media (min-width: 760px) { .gallery-grid > .gallery-item:last-child:nth-child(odd):not(:only-child) { grid-column: 1 / -1; } }
+/* Diagramas (fit: contain) usam fundo claro em vez das faixas escuras */
+.project-media:has(img.fit-contain) { background: #F6F8FB; }
+.project-hero-media:has(img[src*="arquitetura"]) { background: #F6F8FB; }
+[data-theme='dark'] .project-media:has(img.fit-contain) { background: #F6F8FB; }

@@ -145,6 +145,8 @@ A pasta `exemplo-estrutura-de-artigo` é um rascunho de demonstração dos recur
 | `content/data/categories.json` | Categorias e logotipos da faixa de tecnologias. |
 | `content/i18n/*.json` | Rótulos da interface e rotas de cada idioma. |
 
-## 8. Projetos-modelo incluídos
+## 8. Projetos publicados
 
-`observabilidade-infraestrutura`, `monitoramento-redes`, `virtualizacao-proxmox` e `automacao-ansible` vêm como **rascunhos com imagens placeholder**, só para demonstrar o layout. Eles **não** aparecem no site publicado. Substitua o conteúdo e as imagens por material real (e mude o status) ou apague as pastas.
+Os cases atuais (`proxsentinel`, `failover-ip-sla-ansible`, `tacacs-ad-integration`, `ansible-raid-monitor`, `zabbix-5g-api-monitor` e `ansible-usuarios-ssh`) foram escritos a partir do código e dos READMEs dos repositórios. Os diagramas foram gerados sem IPs nem nomes reais. As telas do ProxSentinel vêm do modo demonstração.
+
+`ProxSentinel` e `Failover-Ansible` são repositórios privados, por isso esses cases não têm botão do GitHub. Se tornar algum deles público, preencha o campo `"github"` no `project.json` correspondente.

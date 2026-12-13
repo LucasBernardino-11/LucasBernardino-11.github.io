@@ -1,0 +1,23 @@
+{
+  "status": "published",
+  "featured": true,
+  "order": 2,
+  "category": "automacao",
+  "date": "",
+  "title": { "pt": "Failover automático de gateway com IP‑SLA em Linux e Ansible", "en": "Automatic gateway failover with IP‑SLA on Linux and Ansible" },
+  "description": {
+    "pt": "Agente IP-SLA em systemd que testa destinos críticos e alterna entre gateway primário e backup por roteamento de política, com implantação, operação e monitoramento no Zabbix feitos por Ansible.",
+    "en": "systemd-based IP-SLA agent that probes critical destinations and switches between primary and backup gateways through policy routing, with deployment, operations and Zabbix monitoring handled by Ansible."
+  },
+  "seo": { "title": { "pt": "", "en": "" }, "description": { "pt": "", "en": "" } },
+  "technologies": ["Ansible", "Jinja2", "Linux", "iproute2", "systemd", "Bash", "Zabbix"],
+  "cover": {
+    "file": "images/arquitetura.png", "fit": "contain",
+    "alt": { "pt": "Diagrama: Ansible implanta o agente IP-SLA no servidor Linux, que alterna entre gateway primário e backup e reporta ao Zabbix", "en": "Diagram: Ansible deploys the IP-SLA agent on the Linux server, which switches between primary and backup gateways and reports to Zabbix" },
+    "caption": { "pt": "Arquitetura da solução (diagrama anonimizado).", "en": "Solution architecture (anonymized diagram)." }
+  },
+  "gallery": [],
+  "github": "",
+  "links": [],
+  "documentation": []
+}

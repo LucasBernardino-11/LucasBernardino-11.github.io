@@ -1,0 +1,31 @@
+{
+  "status": "published",
+  "featured": true,
+  "order": 1,
+  "category": "observabilidade",
+  "date": "",
+  "title": { "pt": "ProxSentinel — painel de monitoramento e recomendações para clusters Proxmox VE", "en": "ProxSentinel — monitoring and recommendation dashboard for Proxmox VE clusters" },
+  "description": {
+    "pt": "Aplicação em Python que coleta o uso de nodes, VMs e contêineres, detecta problemas de capacidade e hardware, sugere migrações e dimensionamento com o comando pronto e integra com o Zabbix nos dois sentidos.",
+    "en": "Python application that collects node, VM and container usage, detects capacity and hardware issues, suggests migrations and rightsizing with ready-to-run commands, and integrates with Zabbix in both directions."
+  },
+  "seo": { "title": { "pt": "ProxSentinel — monitoramento de clusters Proxmox VE com Zabbix", "en": "ProxSentinel — Proxmox VE cluster monitoring with Zabbix" }, "description": { "pt": "", "en": "" } },
+  "technologies": ["Proxmox VE", "Zabbix", "Python", "FastAPI", "Docker", "SQLite", "SSH", "IPMI"],
+  "cover": {
+    "file": "images/visao-geral.png", "fit": "cover",
+    "alt": { "pt": "Visão geral do ProxSentinel com nodes, VMs, contêineres e uso do cluster", "en": "ProxSentinel overview with nodes, VMs, containers and cluster usage" },
+    "caption": { "pt": "Visão geral. Capturas feitas no modo demonstração, com um cluster simulado de 4 nodes.", "en": "Overview. Screenshots taken in demo mode, with a simulated 4-node cluster." }
+  },
+  "gallery": [
+    { "file": "images/migracoes.png", "caption": { "pt": "Migrações sugeridas: qual VM mover, para qual node, efeito previsto e comando pronto.", "en": "Suggested migrations: which VM to move, to which node, predicted effect and ready-to-run command." }, "alt": { "pt": "Tela de migrações sugeridas", "en": "Suggested migrations screen" } },
+    { "file": "images/dimensionamento.png", "caption": { "pt": "Dimensionamento: RAM e vCPU alocadas comparadas ao uso real.", "en": "Rightsizing: allocated RAM and vCPU compared with actual usage." }, "alt": { "pt": "Tela de dimensionamento", "en": "Rightsizing screen" } },
+    { "file": "images/hardware.png", "caption": { "pt": "Saúde do hardware por SSH: SMART, ZFS, controladoras RAID, IPMI e log do kernel.", "en": "Hardware health over SSH: SMART, ZFS, RAID controllers, IPMI and kernel log." }, "alt": { "pt": "Tela de saúde do hardware", "en": "Hardware health screen" } },
+    { "file": "images/zabbix.png", "caption": { "pt": "Integração com o Zabbix: leitura do histórico e envio de problemas como triggers.", "en": "Zabbix integration: history reads and problems sent as triggers." }, "alt": { "pt": "Tela de integração com o Zabbix", "en": "Zabbix integration screen" } },
+    { "file": "images/desempenho.png", "caption": { "pt": "Desempenho: ajustes recomendados por node e por VM, com motivo, risco e comando.", "en": "Performance: recommended tuning per node and VM, with reason, risk and command." }, "alt": { "pt": "Tela de recomendações de desempenho", "en": "Performance recommendations screen" } },
+    { "file": "images/node.png", "caption": { "pt": "Detalhe de um node com histórico de uso.", "en": "Node detail with usage history." }, "alt": { "pt": "Tela de detalhe de node", "en": "Node detail screen" } },
+    { "file": "images/tema-escuro.png", "caption": { "pt": "Tema escuro.", "en": "Dark theme." }, "alt": { "pt": "Visão geral no tema escuro", "en": "Overview in dark theme" } }
+  ],
+  "github": "",
+  "links": [],
+  "documentation": []
+}

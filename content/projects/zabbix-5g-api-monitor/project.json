@@ -1,0 +1,48 @@
+{
+  "status": "published",
+  "featured": false,
+  "order": 5,
+  "category": "observabilidade",
+  "date": "",
+  "title": {
+    "pt": "Coleta de métricas de equipamento 5G no Zabbix via API",
+    "en": "Collecting 5G equipment metrics in Zabbix via API"
+  },
+  "description": {
+    "pt": "Script de External check do Zabbix que consulta a API HTTP do equipamento, extrai a métrica pedida por célula e trata falhas sem deixar o item sem resposta.",
+    "en": "Zabbix External check script that queries the equipment's HTTP API, extracts the requested per-cell metric and handles failures without leaving the item unanswered."
+  },
+  "seo": {
+    "title": {
+      "pt": "",
+      "en": ""
+    },
+    "description": {
+      "pt": "",
+      "en": ""
+    }
+  },
+  "technologies": [
+    "Zabbix",
+    "Bash",
+    "Python",
+    "curl",
+    "API HTTP"
+  ],
+  "cover": {
+    "file": "images/arquitetura.png",
+    "fit": "contain",
+    "alt": {
+      "pt": "Diagrama: o Zabbix chama o script, que consulta a API do equipamento e devolve o valor",
+      "en": "Diagram: Zabbix calls the script, which queries the equipment API and returns the value"
+    },
+    "caption": {
+      "pt": "Diagrama da solução.",
+      "en": "Solution diagram."
+    }
+  },
+  "gallery": [],
+  "github": "https://github.com/LucasBernardino-11/TemplatesZabbix",
+  "links": [],
+  "documentation": []
+}

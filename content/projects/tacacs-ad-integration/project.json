@@ -1,0 +1,23 @@
+{
+  "status": "published",
+  "featured": true,
+  "order": 3,
+  "category": "redes-telecom",
+  "date": "",
+  "title": { "pt": "TACACS+ integrado ao Active Directory via PAM", "en": "TACACS+ integrated with Active Directory via PAM" },
+  "description": {
+    "pt": "Autenticação e autorização dos equipamentos de rede centralizadas no Active Directory: PAM e SSSD validam a senha no AD, e um script agendado transforma os grupos do AD em níveis de privilégio do tac_plus.",
+    "en": "Network device authentication and authorization centralized in Active Directory: PAM and SSSD validate passwords against AD, and a scheduled script turns AD groups into tac_plus privilege levels."
+  },
+  "seo": { "title": { "pt": "", "en": "" }, "description": { "pt": "", "en": "" } },
+  "technologies": ["TACACS+", "Active Directory", "PAM", "SSSD", "Kerberos", "Shell Script", "systemd", "Cisco IOS"],
+  "cover": {
+    "file": "images/arquitetura.png", "fit": "contain",
+    "alt": { "pt": "Diagrama: equipamento de rede consulta o tac_plus, que autentica via PAM e SSSD no Active Directory; um script sincroniza os grupos", "en": "Diagram: network device queries tac_plus, which authenticates through PAM and SSSD against Active Directory; a script syncs groups" },
+    "caption": { "pt": "Fluxo de autenticação e sincronização de grupos.", "en": "Authentication and group sync flow." }
+  },
+  "gallery": [],
+  "github": "https://github.com/LucasBernardino-11/tacacs-ad-integration",
+  "links": [],
+  "documentation": []
+}
