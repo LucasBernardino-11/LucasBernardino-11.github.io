@@ -1,0 +1,35 @@
+{
+  "$comment": "Categorias de projetos e artigos. A chave é usada nos arquivos project.json / article.json.",
+  "projects": {
+    "observabilidade": { "pt": "Observabilidade", "en": "Observability", "highlight": true },
+    "linux": { "pt": "Linux", "en": "Linux" },
+    "redes-telecom": { "pt": "Redes e telecomunicações", "en": "Networking & telecom" },
+    "virtualizacao": { "pt": "Virtualização", "en": "Virtualization" },
+    "cloud": { "pt": "Cloud Computing", "en": "Cloud computing" },
+    "automacao": { "pt": "Automação", "en": "Automation" },
+    "backup": { "pt": "Backup e recuperação", "en": "Backup & recovery" },
+    "infraestrutura": { "pt": "Infraestrutura corporativa", "en": "Corporate infrastructure" }
+  },
+  "articles": {
+    "linux": { "pt": "Linux", "en": "Linux" },
+    "zabbix": { "pt": "Zabbix", "en": "Zabbix" },
+    "grafana": { "pt": "Grafana", "en": "Grafana" },
+    "observabilidade": { "pt": "Observabilidade", "en": "Observability" },
+    "redes": { "pt": "Redes", "en": "Networking" },
+    "virtualizacao": { "pt": "Virtualização", "en": "Virtualization" },
+    "cloud": { "pt": "Cloud Computing", "en": "Cloud computing" },
+    "ansible": { "pt": "Ansible", "en": "Ansible" },
+    "automacao": { "pt": "Automação", "en": "Automation" },
+    "troubleshooting": { "pt": "Troubleshooting", "en": "Troubleshooting" },
+    "lpic-1": { "pt": "LPIC-1", "en": "LPIC-1" }
+  },
+  "observabilityFocus": {
+    "pt": ["Servidores Linux", "Redes e tráfego de interfaces", "Disponibilidade, latência e perda de pacotes", "Telecomunicações", "Hardware via IPMI, iDRAC e iLO", "Controladoras RAID", "Clusters Proxmox e VMware", "Templates Zabbix e scripts de coleta"],
+    "en": ["Linux servers", "Networks and interface traffic", "Availability, latency and packet loss", "Telecom", "Hardware via IPMI, iDRAC and iLO", "RAID controllers", "Proxmox and VMware clusters", "Zabbix templates and collection scripts"]
+  },
+  "techStrip": ["linux", "redhat", "debian", "zabbix", "grafana", "proxmox", "vmware", "aws", "cisco", "fortinet", "ansible", "python"],
+  "techNames": {
+    "linux": "Linux", "redhat": "Red Hat", "debian": "Debian", "zabbix": "Zabbix", "grafana": "Grafana", "proxmox": "Proxmox",
+    "vmware": "VMware", "aws": "AWS", "cisco": "Cisco", "fortinet": "Fortinet", "ansible": "Ansible", "python": "Python"
+  }
+}

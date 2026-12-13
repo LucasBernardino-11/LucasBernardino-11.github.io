@@ -1,0 +1,9 @@
+{
+  "status": "draft",
+  "date": "2026-12-01",
+  "category": "troubleshooting",
+  "title": { "pt": "[Modelo] Estrutura de um artigo técnico", "en": "[Template] Technical article structure" },
+  "description": { "pt": "Rascunho que demonstra os recursos de formatação disponíveis. Não é publicado.", "en": "Draft showing the available formatting features. Not published." },
+  "cover": { "file": "", "alt": { "pt": "", "en": "" } },
+  "tags": ["modelo"]
+}

@@ -1,0 +1,16 @@
+{
+  "status": "draft",
+  "featured": true,
+  "order": 3,
+  "category": "virtualizacao",
+  "date": "",
+  "title": { "pt": "[Modelo] Cluster Proxmox com alta disponibilidade", "en": "[Template] High-availability Proxmox cluster" },
+  "description": { "pt": "Modelo de case para clusters Proxmox, storage compartilhado e backup.", "en": "Case study template for Proxmox clusters, shared storage and backup." },
+  "seo": { "title": { "pt": "", "en": "" }, "description": { "pt": "", "en": "" } },
+  "technologies": ["Proxmox VE", "Proxmox Backup Server", "iSCSI", "NFS"],
+  "cover": { "file": "images/cover.png", "fit": "cover", "alt": { "pt": "Placeholder do cluster Proxmox", "en": "Proxmox cluster placeholder" } },
+  "gallery": [ { "file": "images/backup.png", "caption": { "pt": "Placeholder — Proxmox Backup Server.", "en": "Placeholder — Proxmox Backup Server." }, "alt": { "pt": "Placeholder de tela do Proxmox Backup Server", "en": "Proxmox Backup Server screen placeholder" } } ],
+  "github": "",
+  "links": [],
+  "documentation": []
+}

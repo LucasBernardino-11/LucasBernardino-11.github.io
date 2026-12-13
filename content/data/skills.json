@@ -1,0 +1,229 @@
+{
+  "$comment": "Áreas de competência. 'featured: true' recebe mais destaque visual. 'projectCategory' liga a área aos cases publicados daquela categoria.",
+  "areas": [
+    {
+      "id": "linux",
+      "featured": true,
+      "icon": "terminal",
+      "projectCategory": "linux",
+      "title": { "pt": "Linux System Administration", "en": "Linux System Administration" },
+      "kicker": { "pt": "Especialidade principal", "en": "Core specialty" },
+      "description": {
+        "pt": "Administração e sustentação de servidores Linux em ambientes reais de produção — do gerenciamento de serviços e recursos à investigação de incidentes, análise de logs e automação de rotinas administrativas.",
+        "en": "Administering and sustaining Linux servers in real production environments — from service and resource management to incident investigation, log analysis and automation of administrative routines."
+      },
+      "technologies": [
+        { "name": "Red Hat Enterprise Linux", "icon": "redhat" },
+        { "name": "Debian", "icon": "debian" },
+        { "name": "Bash", "icon": "linux" },
+        { "name": "Shell Script", "icon": "linux" }
+      ],
+      "groups": [
+        {
+          "title": { "pt": "Operação e sustentação", "en": "Operations" },
+          "items": {
+            "pt": ["Administração avançada de servidores Linux", "Sustentação de ambientes de produção", "Gerenciamento de serviços e processos", "Usuários, grupos e permissões", "Sistemas de arquivos", "Administração de aplicações e serviços"],
+            "en": ["Advanced Linux server administration", "Production environment support", "Service and process management", "Users, groups and permissions", "File systems", "Application and service administration"]
+          }
+        },
+        {
+          "title": { "pt": "Desempenho e diagnóstico", "en": "Performance and diagnostics" },
+          "items": {
+            "pt": ["Gerenciamento de recursos computacionais", "Análise de CPU, memória, disco e rede", "Investigação de incidentes", "Troubleshooting avançado", "Análise de logs", "Monitoramento de desempenho e disponibilidade"],
+            "en": ["Compute resource management", "CPU, memory, disk and network analysis", "Incident investigation", "Advanced troubleshooting", "Log analysis", "Performance and availability monitoring"]
+          }
+        },
+        {
+          "title": { "pt": "Rede e integração", "en": "Networking and integration" },
+          "items": {
+            "pt": ["Configuração de interfaces de rede", "Linux Bonding", "Linux Bridge", "Integração com Active Directory", "Desenvolvimento de Shell Scripts", "Automação de tarefas administrativas"],
+            "en": ["Network interface configuration", "Linux bonding", "Linux bridges", "Active Directory integration", "Shell Script development", "Administrative task automation"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "observability",
+      "featured": true,
+      "icon": "activity",
+      "projectCategory": "observabilidade",
+      "title": { "pt": "Observability & Monitoring", "en": "Observability & Monitoring" },
+      "kicker": { "pt": "Especialidade principal", "en": "Core specialty" },
+      "description": {
+        "pt": "Implementação e administração avançada de Zabbix e Grafana para dar visibilidade a servidores, redes, aplicações, hardware e infraestrutura de telecomunicações — com templates, triggers, scripts de coleta e dashboards orientados à prevenção de indisponibilidades.",
+        "en": "Implementing and administering Zabbix and Grafana at an advanced level to provide visibility into servers, networks, applications, hardware and telecom infrastructure — with templates, triggers, collection scripts and dashboards built to prevent outages."
+      },
+      "technologies": [
+        { "name": "Zabbix", "icon": "zabbix" },
+        { "name": "Grafana", "icon": "grafana" },
+        { "name": "SNMP" },
+        { "name": "Python", "icon": "python" },
+        { "name": "Shell Script" },
+        { "name": "Perl" },
+        { "name": "IPMI" },
+        { "name": "Dell iDRAC" },
+        { "name": "HPE iLO" }
+      ],
+      "groups": [
+        {
+          "title": { "pt": "Plataformas", "en": "Platforms" },
+          "items": {
+            "pt": ["Administração avançada de Zabbix", "Administração avançada de Grafana", "Implementação de soluções de monitoramento", "Dashboards personalizados", "Criação de templates", "Triggers e alertas", "Integração de ferramentas de monitoramento"],
+            "en": ["Advanced Zabbix administration", "Advanced Grafana administration", "Monitoring solution implementation", "Custom dashboards", "Template development", "Triggers and alerting", "Monitoring tool integration"]
+          }
+        },
+        {
+          "title": { "pt": "Coleta e cobertura", "en": "Collection and coverage" },
+          "items": {
+            "pt": ["Monitoramento avançado via SNMP", "Scripts para coleta de métricas", "Servidores físicos e virtuais", "Equipamentos de rede", "Aplicações e serviços", "Hardware e controladoras RAID", "Infraestrutura de telecomunicações"],
+            "en": ["Advanced SNMP monitoring", "Metric collection scripts", "Physical and virtual servers", "Network equipment", "Applications and services", "Hardware and RAID controllers", "Telecom infrastructure"]
+          }
+        },
+        {
+          "title": { "pt": "Análise e operação", "en": "Analysis and operations" },
+          "items": {
+            "pt": ["Monitoramento de ambientes críticos", "Análise de métricas", "Identificação de gargalos", "Investigação de incidentes", "Prevenção de indisponibilidades", "Acompanhamento de indicadores operacionais"],
+            "en": ["Critical environment monitoring", "Metric analysis", "Bottleneck identification", "Incident investigation", "Outage prevention", "Operational KPI tracking"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "virtualization",
+      "icon": "layers",
+      "projectCategory": "virtualizacao",
+      "title": { "pt": "Virtualization & Datacenter Infrastructure", "en": "Virtualization & Datacenter Infrastructure" },
+      "description": {
+        "pt": "Gestão de clusters Proxmox e ambientes VMware em contextos corporativos que exigem disponibilidade, estabilidade e confiabilidade — com storage compartilhado, backup, deduplicação e recuperação.",
+        "en": "Managing Proxmox clusters and VMware environments in corporate settings that demand availability, stability and reliability — with shared storage, backup, deduplication and recovery."
+      },
+      "technologies": [
+        { "name": "Proxmox VE", "icon": "proxmox" },
+        { "name": "VMware ESXi", "icon": "vmware" },
+        { "name": "Proxmox Backup Server" },
+        { "name": "Veeam Backup" },
+        { "name": "HPE Data Protector" },
+        { "name": "iSCSI" },
+        { "name": "NFS" }
+      ],
+      "items": {
+        "pt": ["Gerenciamento avançado de clusters Proxmox", "Administração de ambientes VMware", "Administração de máquinas virtuais", "Clusters de alta disponibilidade", "Armazenamento compartilhado", "Gerenciamento de recursos computacionais", "Snapshots", "Backup e recuperação", "Deduplicação de dados", "Armazenamento S3", "Fitas LTO", "Sustentação de ambientes virtualizados", "Troubleshooting de infraestrutura", "Servidores físicos e virtuais", "Infraestrutura de datacenter"],
+        "en": ["Advanced Proxmox cluster management", "VMware environment administration", "Virtual machine administration", "High-availability clusters", "Shared storage", "Compute resource management", "Snapshots", "Backup and recovery", "Data deduplication", "S3 storage", "LTO tape", "Virtualized environment support", "Infrastructure troubleshooting", "Physical and virtual servers", "Datacenter infrastructure"]
+      }
+    },
+    {
+      "id": "networking",
+      "icon": "network",
+      "projectCategory": "redes-telecom",
+      "title": { "pt": "Networking & Telecommunications", "en": "Networking & Telecommunications" },
+      "description": {
+        "pt": "Experiência prática com equipamentos de diferentes fabricantes, atuando na investigação de incidentes em firewalls, switches e roteadores e no diagnóstico de problemas de conectividade e disponibilidade.",
+        "en": "Hands-on experience with equipment from multiple vendors, investigating incidents on firewalls, switches and routers and diagnosing connectivity and availability issues."
+      },
+      "technologies": [
+        { "name": "Cisco", "icon": "cisco" },
+        { "name": "Dell Networking" },
+        { "name": "HP" },
+        { "name": "Fortinet / FortiGate", "icon": "fortinet" },
+        { "name": "SonicWall" },
+        { "name": "Ubiquiti UniFi" }
+      ],
+      "items": {
+        "pt": ["TCP/IP", "Switching", "Routing", "VLANs", "Firewalls", "Regras de NAT", "Regras baseadas em IP e FQDN", "LACP", "Stack de switches", "Alta disponibilidade", "Linux Bonding e Bridge", "DNS e DHCP", "SNMP avançado", "Redes Wi-Fi corporativas", "Monitoramento de redes", "Troubleshooting de conectividade", "Diagnóstico de disponibilidade", "Incidentes em firewalls, switches e roteadores"],
+        "en": ["TCP/IP", "Switching", "Routing", "VLANs", "Firewalls", "NAT rules", "IP and FQDN-based rules", "LACP", "Switch stacking", "High availability", "Linux bonding and bridges", "DNS and DHCP", "Advanced SNMP", "Enterprise Wi-Fi", "Network monitoring", "Connectivity troubleshooting", "Availability diagnostics", "Firewall, switch and router incident response"]
+      },
+      "note": {
+        "pt": "Roteamento dinâmico: OSPF e BGP em nível básico/intermediário.",
+        "en": "Dynamic routing: OSPF and BGP at a basic/intermediate level."
+      }
+    },
+    {
+      "id": "automation",
+      "icon": "workflow",
+      "projectCategory": "automacao",
+      "title": { "pt": "Infrastructure Automation & Orchestration", "en": "Infrastructure Automation & Orchestration" },
+      "description": {
+        "pt": "Scripts, playbooks e orquestração para padronizar configurações, automatizar deploys e relatórios e reduzir atividades manuais.",
+        "en": "Scripts, playbooks and orchestration to standardize configurations, automate deployments and reports, and reduce manual work."
+      },
+      "technologies": [
+        { "name": "Python", "icon": "python" },
+        { "name": "Ansible", "icon": "ansible" },
+        { "name": "Bash" },
+        { "name": "Shell Script" },
+        { "name": "PowerShell" },
+        { "name": "Perl" },
+        { "name": "Jinja2" },
+        { "name": "Rundeck" }
+      ],
+      "items": {
+        "pt": ["Automação de infraestrutura", "Automação de tarefas administrativas", "Desenvolvimento de scripts", "Deploys automatizados", "Padronização de configurações", "Orquestração de tarefas", "Relatórios HTML e CSV automatizados", "Integração de ferramentas", "Redução de atividades manuais", "Melhoria de processos operacionais"],
+        "en": ["Infrastructure automation", "Administrative task automation", "Script development", "Automated deployments", "Configuration standardization", "Job orchestration", "Automated HTML and CSV reports", "Tool integration", "Reducing manual work", "Operational process improvement"]
+      },
+      "note": {
+        "pt": "Em desenvolvimento contínuo: práticas de DevOps e Site Reliability Engineering.",
+        "en": "Continuous development: DevOps and Site Reliability Engineering practices."
+      }
+    },
+    {
+      "id": "cloud",
+      "icon": "cloud",
+      "projectCategory": "cloud",
+      "title": { "pt": "Cloud Computing & Hybrid Infrastructure", "en": "Cloud Computing & Hybrid Infrastructure" },
+      "description": {
+        "pt": "Área de conhecimento profissional e desenvolvimento contínuo, com foco em serviços AWS e na integração entre ambientes locais e nuvem.",
+        "en": "An area of professional knowledge and continuous development, focused on AWS services and integration between on-premises and cloud environments."
+      },
+      "technologies": [
+        { "name": "Amazon EC2", "icon": "aws" },
+        { "name": "Amazon S3", "icon": "aws" },
+        { "name": "Amazon Route 53", "icon": "aws" },
+        { "name": "AWS IAM", "icon": "aws" }
+      ],
+      "items": {
+        "pt": ["Fundamentos de Cloud Computing", "Infraestrutura híbrida", "Infraestrutura on-premises", "Computação virtualizada", "Armazenamento em nuvem", "Gerenciamento de DNS", "Identidade e controle de acesso", "Integração entre ambientes locais e nuvem"],
+        "en": ["Cloud computing fundamentals", "Hybrid infrastructure", "On-premises infrastructure", "Virtualized compute", "Cloud storage", "DNS management", "Identity and access management", "On-premises to cloud integration"]
+      }
+    },
+    {
+      "id": "microsoft",
+      "icon": "building-2",
+      "projectCategory": "infraestrutura",
+      "title": { "pt": "Microsoft Infrastructure & Corporate Platforms", "en": "Microsoft Infrastructure & Corporate Platforms" },
+      "description": {
+        "pt": "Atuação em ambientes heterogêneos, integrando Linux e sistemas open source a serviços corporativos de identidade e plataformas Microsoft.",
+        "en": "Working in heterogeneous environments, integrating Linux and open source systems with corporate identity services and Microsoft platforms."
+      },
+      "technologies": [
+        { "name": "Windows Server" },
+        { "name": "Active Directory" },
+        { "name": "Microsoft 365" },
+        { "name": "PowerShell" }
+      ],
+      "items": {
+        "pt": ["Active Directory", "Group Policy Objects", "DNS Server", "DHCP Server", "WSUS", "WDS", "Print Server", "File Server", "Microsoft 365 / Office 365", "SharePoint", "OneDrive", "Integração de Linux com Active Directory", "Integração de sistemas open source com identidade corporativa", "Administração de ambientes corporativos"],
+        "en": ["Active Directory", "Group Policy Objects", "DNS Server", "DHCP Server", "WSUS", "WDS", "Print Server", "File Server", "Microsoft 365 / Office 365", "SharePoint", "OneDrive", "Linux and Active Directory integration", "Open source integration with corporate identity", "Corporate environment administration"]
+      }
+    },
+    {
+      "id": "telecom",
+      "icon": "radio-tower",
+      "projectCategory": "redes-telecom",
+      "title": { "pt": "Telecom Infrastructure", "en": "Telecom Infrastructure" },
+      "kicker": { "pt": "Diferencial", "en": "Differentiator" },
+      "description": {
+        "pt": "Um diferencial da trajetória: instalação de soluções de voz e sustentação de infraestrutura crítica de telecomunicações.",
+        "en": "A differentiator in my career: deploying voice solutions and sustaining critical telecom infrastructure."
+      },
+      "technologies": [
+        { "name": "Session Border Controllers (SBC)" },
+        { "name": "TelcoBridges" },
+        { "name": "KHOMP" }
+      ],
+      "items": {
+        "pt": ["Infraestrutura de telecomunicações", "Instalação de equipamentos e soluções de voz", "Monitoramento de infraestrutura crítica", "Sustentação de serviços"],
+        "en": ["Telecom infrastructure", "Voice equipment and solution deployment", "Critical infrastructure monitoring", "Service support"]
+      }
+    }
+  ]
+}

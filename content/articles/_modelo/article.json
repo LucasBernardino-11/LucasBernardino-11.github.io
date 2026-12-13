@@ -1,0 +1,9 @@
+{
+  "status": "draft",
+  "date": "2026-01-01",
+  "category": "linux",
+  "title": { "pt": "Título do artigo", "en": "Article title" },
+  "description": { "pt": "Resumo curto do artigo.", "en": "Short article summary." },
+  "cover": { "file": "", "alt": { "pt": "", "en": "" } },
+  "tags": []
+}

@@ -1,0 +1,37 @@
+{
+  "$comment": "Configuração principal do site. Campos vazios são ocultados automaticamente no site publicado.",
+  "siteUrl": "https://lucasbernardino-11.github.io",
+  "basePath": "",
+  "defaultLocale": "pt",
+  "locales": [
+    "pt",
+    "en"
+  ],
+  "person": {
+    "fullName": "Lucas Bernardino Lopes de Lima",
+    "displayName": "Lucas Bernardino",
+    "initials": "LB",
+    "email": "lucasbernardino77@gmail.com",
+    "location": {
+      "pt": "São Paulo, Brasil",
+      "en": "São Paulo, Brazil"
+    },
+    "careerStart": "2020-12",
+    "photo": "",
+    "photoAlt": {
+      "pt": "Fotografia profissional de Lucas Bernardino",
+      "en": "Professional photo of Lucas Bernardino"
+    }
+  },
+  "social": {
+    "linkedin": "https://www.linkedin.com/in/lucasbernardino77",
+    "github": "https://github.com/LucasBernardino-11"
+  },
+  "resume": {
+    "pt": "",
+    "en": ""
+  },
+  "analytics": {
+    "cloudflareToken": ""
+  }
+}

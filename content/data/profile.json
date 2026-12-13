@@ -1,0 +1,371 @@
+{
+  "seo": {
+    "title": {
+      "pt": "Lucas Bernardino — Analista de Infraestrutura Sênior | Linux & Observabilidade",
+      "en": "Lucas Bernardino — Senior IT Infrastructure Analyst | Linux & Observability"
+    },
+    "description": {
+      "pt": "Analista de Infraestrutura Sênior com sólida experiência em Linux, Zabbix, Grafana, virtualização, redes, automação e infraestrutura híbrida.",
+      "en": "Senior IT Infrastructure Analyst with solid experience in Linux, Zabbix, Grafana, virtualization, networking, automation and hybrid infrastructure."
+    },
+    "keywords": [
+      "Lucas Bernardino",
+      "Analista de Infraestrutura Sênior",
+      "Senior IT Infrastructure Analyst",
+      "Linux System Administration",
+      "Linux Infrastructure",
+      "Observability",
+      "Zabbix",
+      "Grafana",
+      "Proxmox",
+      "VMware",
+      "Infrastructure Engineering",
+      "Network Infrastructure",
+      "AWS",
+      "Cloud Computing",
+      "Infrastructure Automation",
+      "Ansible",
+      "DevOps",
+      "Site Reliability Engineering"
+    ]
+  },
+  "hero": {
+    "eyebrow": {
+      "pt": "Senior IT Infrastructure Analyst",
+      "en": "Senior IT Infrastructure Analyst"
+    },
+    "title": {
+      "pt": "Lucas Bernardino.",
+      "en": "Lucas Bernardino."
+    },
+    "tagline": {
+      "pt": "Infraestrutura que conecta, monitora e transforma.",
+      "en": "Infrastructure that connects, observes and evolves."
+    },
+    "description": {
+      "pt": "Analista de Infraestrutura Sênior com sólida experiência em Linux, observabilidade, virtualização, redes e automação, atuando na sustentação e evolução de ambientes corporativos e de missão crítica.",
+      "en": "Senior IT Infrastructure Analyst with solid experience in Linux, observability, virtualization, networking and automation, sustaining and evolving corporate and mission-critical environments."
+    },
+    "specialties": [
+      "Linux",
+      "Observability",
+      "Networking",
+      "Virtualization",
+      "Cloud",
+      "Automation"
+    ],
+    "ctaProjects": {
+      "pt": "Conheça meus projetos",
+      "en": "Explore my projects"
+    },
+    "facts": [
+      {
+        "icon": "map-pin",
+        "label": {
+          "pt": "Localização",
+          "en": "Location"
+        },
+        "value": {
+          "pt": "São Paulo, Brasil",
+          "en": "São Paulo, Brazil"
+        }
+      },
+      {
+        "icon": "calendar",
+        "label": {
+          "pt": "Em tecnologia desde",
+          "en": "In technology since"
+        },
+        "value": {
+          "pt": "Em tecnologia desde 2020",
+          "en": "In technology since 2020"
+        }
+      },
+      {
+        "icon": "award",
+        "label": {
+          "pt": "Certificação",
+          "en": "Certification"
+        },
+        "value": {
+          "pt": "LPIC-1 · Exame 101 aprovado",
+          "en": "LPIC-1 · Exam 101 passed"
+        }
+      }
+    ]
+  },
+  "sections": {
+    "tech": {
+      "label": {
+        "pt": "Tecnologias do dia a dia",
+        "en": "Everyday technologies"
+      }
+    },
+    "projects": {
+      "eyebrow": {
+        "pt": "Projetos",
+        "en": "Projects"
+      },
+      "title": {
+        "pt": "Experiência na prática.",
+        "en": "Hands-on experience."
+      },
+      "subtitle": {
+        "pt": "Projetos e soluções desenvolvidos para monitorar, automatizar e sustentar ambientes de infraestrutura tecnológica.",
+        "en": "Projects and solutions built to monitor, automate and sustain technology infrastructure environments."
+      },
+      "observabilityLabel": {
+        "pt": "Observabilidade em destaque",
+        "en": "Featured: observability"
+      },
+      "otherLabel": {
+        "pt": "Outros projetos selecionados",
+        "en": "Other selected projects"
+      },
+      "emptyTitle": {
+        "pt": "Os primeiros cases técnicos estão em documentação.",
+        "en": "The first technical case studies are being documented."
+      },
+      "emptyText": {
+        "pt": "Cada projeto é publicado somente após a revisão e a anonimização das evidências — screenshots de Zabbix e Grafana, monitoramento de redes, servidores, hardware e infraestrutura de telecomunicações.",
+        "en": "Each project is published only after its evidence has been reviewed and anonymized — Zabbix and Grafana screenshots, network, server, hardware and telecom infrastructure monitoring."
+      },
+      "emptyFocus": {
+        "pt": "Frentes em documentação",
+        "en": "Areas being documented"
+      }
+    },
+    "about": {
+      "eyebrow": {
+        "pt": "Sobre mim",
+        "en": "About"
+      },
+      "title": {
+        "pt": "Sustentação, prevenção e melhoria contínua.",
+        "en": "Reliability, prevention and continuous improvement."
+      }
+    },
+    "skills": {
+      "eyebrow": {
+        "pt": "Competências",
+        "en": "Skills"
+      },
+      "title": {
+        "pt": "Onde atuo com profundidade.",
+        "en": "Where I work in depth."
+      },
+      "subtitle": {
+        "pt": "Linux e observabilidade são a base. Virtualização, redes, automação, cloud e telecomunicações completam uma atuação multidisciplinar em infraestrutura.",
+        "en": "Linux and observability are the foundation. Virtualization, networking, automation, cloud and telecom round out a multidisciplinary infrastructure practice."
+      },
+      "technologies": {
+        "pt": "Tecnologias",
+        "en": "Technologies"
+      },
+      "competencies": {
+        "pt": "Competências",
+        "en": "Competencies"
+      },
+      "relatedCases": {
+        "pt": "Cases relacionados",
+        "en": "Related case studies"
+      }
+    },
+    "experience": {
+      "eyebrow": {
+        "pt": "Experiência",
+        "en": "Experience"
+      },
+      "title": {
+        "pt": "Trajetória profissional.",
+        "en": "Career path."
+      },
+      "subtitle": {
+        "pt": "Desde dezembro de 2020 em tecnologia — do suporte técnico à posição de Analista de Infraestrutura Sênior.",
+        "en": "In technology since December 2020 — from technical support to Senior IT Infrastructure Analyst."
+      }
+    },
+    "education": {
+      "eyebrow": {
+        "pt": "Formação",
+        "en": "Education"
+      },
+      "title": {
+        "pt": "Formação e certificações.",
+        "en": "Education and certifications."
+      },
+      "degree": {
+        "pt": "Formação acadêmica",
+        "en": "Academic degree"
+      },
+      "certifications": {
+        "pt": "Certificações profissionais",
+        "en": "Professional certifications"
+      },
+      "courses": {
+        "pt": "Cursos complementares",
+        "en": "Additional courses"
+      }
+    },
+    "articles": {
+      "eyebrow": {
+        "pt": "Artigos",
+        "en": "Articles"
+      },
+      "title": {
+        "pt": "Engenharia de infraestrutura na prática.",
+        "en": "Infrastructure engineering in practice."
+      },
+      "subtitle": {
+        "pt": "Artigos técnicos, documentações, laboratórios e soluções de troubleshooting.",
+        "en": "Technical articles, documentation, labs and troubleshooting write-ups."
+      },
+      "emptyText": {
+        "pt": "Os primeiros artigos estão sendo preparados. Em breve, conteúdos sobre Linux, Zabbix, Grafana, automação e troubleshooting.",
+        "en": "The first articles are in preparation. Content on Linux, Zabbix, Grafana, automation and troubleshooting is coming soon."
+      }
+    },
+    "contact": {
+      "eyebrow": {
+        "pt": "Contato",
+        "en": "Contact"
+      },
+      "title": {
+        "pt": "Vamos conversar?",
+        "en": "Let's talk."
+      },
+      "text": {
+        "pt": "Estou aberto a conexões profissionais, novos desafios e oportunidades relacionadas à infraestrutura de TI, Linux, observabilidade, Cloud Computing e automação.",
+        "en": "I'm open to professional connections, new challenges and opportunities in IT infrastructure, Linux, observability, cloud computing and automation."
+      },
+      "emailLabel": {
+        "pt": "E-mail",
+        "en": "Email"
+      },
+      "locationLabel": {
+        "pt": "Localização",
+        "en": "Location"
+      }
+    }
+  },
+  "about": {
+    "lead": {
+      "pt": "Sou Analista de Infraestrutura Sênior, graduado em Redes de Computadores pela Universidade Nove de Julho e atuo profissionalmente em tecnologia desde 2020.",
+      "en": "I'm a Senior IT Infrastructure Analyst with a degree in Computer Networks from Universidade Nove de Julho, working in technology since 2020."
+    },
+    "summary": {
+      "pt": [
+        "Tenho sólida experiência na administração, sustentação e evolução de ambientes corporativos e de telecomunicações, com foco em administração de sistemas Linux e observabilidade de infraestrutura.",
+        "No dia a dia, administro servidores Red Hat Enterprise Linux e Debian, implemento e gerencio soluções de monitoramento com Zabbix e Grafana e desenvolvo scripts, templates personalizados e dashboards para acompanhar a disponibilidade e o desempenho de ambientes críticos.",
+        "Também gerencio ambientes virtualizados com Proxmox e VMware — incluindo clusters de alta disponibilidade, armazenamento compartilhado, backup, deduplicação e recuperação de dados — e atuo com equipamentos de rede Cisco, Dell, HP e Fortinet na investigação e resolução de problemas de conectividade, disponibilidade e desempenho."
+      ],
+      "en": [
+        "I have solid experience administering, sustaining and evolving corporate and telecom environments, with a strong focus on Linux systems administration and infrastructure observability.",
+        "Day to day, I administer Red Hat Enterprise Linux and Debian servers, implement and manage monitoring solutions with Zabbix and Grafana, and build scripts, custom templates and dashboards to track the availability and performance of critical environments.",
+        "I also manage virtualized environments with Proxmox and VMware — including high-availability clusters, shared storage, backup, deduplication and data recovery — and work with Cisco, Dell, HP and Fortinet network equipment to investigate and resolve connectivity, availability and performance issues."
+      ]
+    },
+    "full": {
+      "pt": [
+        "Sou Analista de Infraestrutura Sênior, graduado em Redes de Computadores pela Universidade Nove de Julho e atuo profissionalmente em tecnologia desde 2020.",
+        "Tenho sólida experiência na administração, sustentação e evolução de ambientes corporativos e de telecomunicações, com forte atuação em administração de sistemas Linux e observabilidade de infraestrutura.",
+        "Minha experiência envolve a administração avançada de servidores Red Hat Enterprise Linux e Debian, a implementação e o gerenciamento de soluções de monitoramento com Zabbix e Grafana e o desenvolvimento de scripts, templates personalizados e dashboards voltados ao acompanhamento da disponibilidade e do desempenho de ambientes críticos.",
+        "Atuo também no gerenciamento de ambientes virtualizados com Proxmox e VMware, incluindo clusters de alta disponibilidade, armazenamento compartilhado, soluções de backup, deduplicação e recuperação de dados.",
+        "Tenho experiência prática com equipamentos de rede de diferentes fabricantes — Cisco, Dell, HP e Fortinet —, atuando na investigação e resolução de problemas relacionados à conectividade, à disponibilidade e ao desempenho da infraestrutura.",
+        "Possuo conhecimentos em Cloud Computing, especialmente em serviços AWS, além de infraestrutura híbrida, automação de processos e integração entre ambientes Linux, Microsoft e Active Directory.",
+        "Utilizo Python, Shell Script, Ansible e Rundeck para automatizar tarefas, padronizar processos e aumentar a eficiência operacional.",
+        "Minha abordagem é orientada à análise técnica, à resolução de problemas, à prevenção de incidentes, à disponibilidade dos serviços e à melhoria contínua.",
+        "Atualmente estou em processo de obtenção da certificação LPIC-1: fui aprovado no exame 101 e me preparo para o exame 102. Sigo aprofundando meus conhecimentos em Linux, observabilidade, Cloud Computing, automação e engenharia de infraestrutura."
+      ],
+      "en": [
+        "I'm a Senior IT Infrastructure Analyst with a degree in Computer Networks from Universidade Nove de Julho, working in technology since 2020.",
+        "I have solid experience administering, sustaining and evolving corporate and telecom environments, with a strong focus on Linux systems administration and infrastructure observability.",
+        "My experience includes advanced administration of Red Hat Enterprise Linux and Debian servers, implementing and managing monitoring solutions with Zabbix and Grafana, and building scripts, custom templates and dashboards to track the availability and performance of critical environments.",
+        "I also manage virtualized environments with Proxmox and VMware, including high-availability clusters, shared storage, backup, deduplication and data recovery solutions.",
+        "I have hands-on experience with network equipment from multiple vendors — Cisco, Dell, HP and Fortinet — investigating and resolving issues related to infrastructure connectivity, availability and performance.",
+        "I have knowledge of cloud computing, especially AWS services, as well as hybrid infrastructure, process automation and integration between Linux, Microsoft and Active Directory environments.",
+        "I use Python, Shell Script, Ansible and Rundeck to automate tasks, standardize processes and improve operational efficiency.",
+        "My approach is grounded in technical analysis, problem solving, incident prevention, service availability and continuous improvement.",
+        "I'm currently working toward the LPIC-1 certification: I have passed exam 101 and am preparing for exam 102. I keep deepening my knowledge of Linux, observability, cloud computing, automation and infrastructure engineering."
+      ]
+    },
+    "principles": {
+      "pt": [
+        {
+          "title": "Análise técnica",
+          "text": "Diagnóstico baseado em métricas, logs e evidências antes de qualquer mudança."
+        },
+        {
+          "title": "Prevenção de incidentes",
+          "text": "Monitoramento e alertas pensados para antecipar indisponibilidades."
+        },
+        {
+          "title": "Melhoria contínua",
+          "text": "Automação e padronização para reduzir trabalho manual e risco operacional."
+        }
+      ],
+      "en": [
+        {
+          "title": "Technical analysis",
+          "text": "Diagnosis grounded in metrics, logs and evidence before any change."
+        },
+        {
+          "title": "Incident prevention",
+          "text": "Monitoring and alerting designed to anticipate outages."
+        },
+        {
+          "title": "Continuous improvement",
+          "text": "Automation and standardization to reduce manual work and operational risk."
+        }
+      ]
+    },
+    "facts": {
+      "pt": [
+        {
+          "label": "Atuação em TI",
+          "value": "Desde dezembro de 2020"
+        },
+        {
+          "label": "Formação",
+          "value": "Tecnologia em Redes de Computadores — UNINOVE"
+        },
+        {
+          "label": "Certificação em andamento",
+          "value": "LPIC-1 · Exame 101 aprovado"
+        },
+        {
+          "label": "Localização",
+          "value": "São Paulo, Brasil"
+        }
+      ],
+      "en": [
+        {
+          "label": "In IT since",
+          "value": "December 2020"
+        },
+        {
+          "label": "Degree",
+          "value": "Technologist degree in Computer Networks — UNINOVE"
+        },
+        {
+          "label": "Certification in progress",
+          "value": "LPIC-1 · Exam 101 passed"
+        },
+        {
+          "label": "Location",
+          "value": "São Paulo, Brazil"
+        }
+      ]
+    },
+    "growth": {
+      "title": {
+        "pt": "Em desenvolvimento contínuo",
+        "en": "Continuous development"
+      },
+      "text": {
+        "pt": "Interesse ativo em práticas de DevOps e Site Reliability Engineering, aprofundando Cloud Computing, automação e engenharia de infraestrutura.",
+        "en": "Active interest in DevOps and Site Reliability Engineering practices, deepening cloud computing, automation and infrastructure engineering."
+      }
+    }
+  }
+}

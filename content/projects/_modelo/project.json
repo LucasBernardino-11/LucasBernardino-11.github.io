@@ -1,0 +1,16 @@
+{
+  "status": "draft",
+  "featured": false,
+  "order": 100,
+  "category": "observabilidade",
+  "date": "",
+  "title": { "pt": "Título do projeto", "en": "Project title" },
+  "description": { "pt": "Descrição curta (1–2 frases).", "en": "Short description (1–2 sentences)." },
+  "seo": { "title": { "pt": "", "en": "" }, "description": { "pt": "", "en": "" } },
+  "technologies": ["Zabbix", "Grafana"],
+  "cover": { "file": "images/cover.png", "fit": "cover", "alt": { "pt": "Descrição da imagem de capa", "en": "Cover image description" } },
+  "gallery": [],
+  "github": "",
+  "links": [],
+  "documentation": []
+}

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.cache/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+
+# Imagens originais/confidenciais NUNCA devem ir para o repositório público.
+# Guarde-as aqui (ou fora do projeto) e copie apenas a versão anonimizada para images/.
+_privado/
+**/_privado/
+*.original.png
+*.original.jpg
+*.original.jpeg
+*.original.webp

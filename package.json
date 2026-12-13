@@ -1,0 +1,28 @@
+{
+  "name": "portfolio-lucas-bernardino",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfólio profissional de Lucas Bernardino — Senior IT Infrastructure Analyst",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "tsx scripts/dev.ts",
+    "dev:drafts": "tsx scripts/dev.ts --drafts",
+    "build": "tsx src/build.ts",
+    "build:preview": "tsx src/build.ts --drafts",
+    "preview": "tsx scripts/serve.ts",
+    "check": "tsc --noEmit && tsx scripts/check.ts",
+    "new:project": "tsx scripts/new-project.ts"
+  },
+  "dependencies": {
+    "marked": "^18.0.0"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.35.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

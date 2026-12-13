@@ -1,0 +1,243 @@
+{
+  "$comment": "Experiências agrupadas por empresa. Datas no formato AAAA-MM. Use null em 'start' quando a data ainda não estiver confirmada e null em 'end' para o cargo atual.",
+  "companies": [
+    {
+      "id": "vonex",
+      "company": "Vonex Telecomunicações",
+      "featured": true,
+      "sector": { "pt": "Telecomunicações", "en": "Telecommunications" },
+      "roles": [
+        {
+          "title": { "pt": "Analista de Infraestrutura Sênior", "en": "Senior IT Infrastructure Analyst" },
+          "start": null,
+          "end": null,
+          "summary": {
+            "pt": "Responsável pelo monitoramento, sustentação e disponibilidade da infraestrutura de redes e servidores em um ambiente de telecomunicações de missão crítica.",
+            "en": "Responsible for monitoring, sustaining and ensuring the availability of network and server infrastructure in a mission-critical telecom environment."
+          },
+          "groups": [
+            {
+              "title": { "pt": "Linux e redes", "en": "Linux and networking" },
+              "items": {
+                "pt": [
+                  "Monitoramento, sustentação e disponibilidade da infraestrutura de redes e servidores.",
+                  "Administração avançada de sistemas Linux Red Hat e Debian.",
+                  "Troubleshooting avançado em firewalls, switches e roteadores Cisco, Dell, HP e FortiGate.",
+                  "Sustentação de ambientes críticos.",
+                  "Administração de ambientes com HA, LACP, stacks, bonds e bridges."
+                ],
+                "en": [
+                  "Monitoring, sustaining and ensuring the availability of network and server infrastructure.",
+                  "Advanced administration of Red Hat and Debian Linux systems.",
+                  "Advanced troubleshooting of Cisco, Dell, HP and FortiGate firewalls, switches and routers.",
+                  "Sustaining critical environments.",
+                  "Administering environments with HA, LACP, switch stacks, bonds and bridges."
+                ]
+              }
+            },
+            {
+              "title": { "pt": "Virtualização e backup", "en": "Virtualization and backup" },
+              "items": {
+                "pt": [
+                  "Gerenciamento avançado de clusters Proxmox e VMware.",
+                  "Administração de storage compartilhado iSCSI e NFS.",
+                  "Administração de Proxmox Backup Server.",
+                  "Gerenciamento de rotinas de backup e deduplicação."
+                ],
+                "en": [
+                  "Advanced management of Proxmox and VMware clusters.",
+                  "Administration of iSCSI and NFS shared storage.",
+                  "Proxmox Backup Server administration.",
+                  "Management of backup and deduplication routines."
+                ]
+              }
+            },
+            {
+              "title": { "pt": "Observabilidade", "en": "Observability" },
+              "items": {
+                "pt": [
+                  "Administração avançada de Zabbix e Grafana.",
+                  "Desenvolvimento de scripts, templates e dashboards.",
+                  "Monitoramento de redes, servidores, aplicações e hardware.",
+                  "Monitoramento via IPMI, iDRAC, iLO e controladoras RAID."
+                ],
+                "en": [
+                  "Advanced Zabbix and Grafana administration.",
+                  "Development of scripts, templates and dashboards.",
+                  "Monitoring of networks, servers, applications and hardware.",
+                  "Hardware monitoring via IPMI, iDRAC, iLO and RAID controllers."
+                ]
+              }
+            },
+            {
+              "title": { "pt": "Automação", "en": "Automation" },
+              "items": {
+                "pt": [
+                  "Automação com Python, Shell Script e Ansible.",
+                  "Desenvolvimento de templates Jinja2.",
+                  "Geração automatizada de relatórios HTML e CSV.",
+                  "Orquestração com Rundeck."
+                ],
+                "en": [
+                  "Automation with Python, Shell Script and Ansible.",
+                  "Jinja2 template development.",
+                  "Automated generation of HTML and CSV reports.",
+                  "Job orchestration with Rundeck."
+                ]
+              }
+            },
+            {
+              "title": { "pt": "Telecom e integração", "en": "Telecom and integration" },
+              "items": {
+                "pt": [
+                  "Instalação de SBCs TelcoBridges e KHOMP.",
+                  "Integração de servidores Linux e sistemas open source com Active Directory.",
+                  "Atuação em ambientes híbridos e on-premises."
+                ],
+                "en": [
+                  "Installation of TelcoBridges and KHOMP SBCs.",
+                  "Integration of Linux servers and open source systems with Active Directory.",
+                  "Work across hybrid and on-premises environments."
+                ]
+              }
+            }
+          ],
+          "highlights": {
+            "pt": [
+              "Administração avançada de Linux Red Hat e Debian em ambientes críticos.",
+              "Zabbix e Grafana: scripts, templates, dashboards e monitoramento de hardware via IPMI, iDRAC e iLO.",
+              "Clusters Proxmox e VMware, storage iSCSI/NFS e Proxmox Backup Server.",
+              "Automação com Python, Ansible, Jinja2 e Rundeck."
+            ],
+            "en": [
+              "Advanced Red Hat and Debian Linux administration in critical environments.",
+              "Zabbix and Grafana: scripts, templates, dashboards and hardware monitoring via IPMI, iDRAC and iLO.",
+              "Proxmox and VMware clusters, iSCSI/NFS storage and Proxmox Backup Server.",
+              "Automation with Python, Ansible, Jinja2 and Rundeck."
+            ]
+          },
+          "tags": ["Red Hat", "Debian", "Zabbix", "Grafana", "Proxmox", "VMware", "Cisco", "FortiGate", "Ansible", "Python", "Rundeck", "TelcoBridges", "KHOMP"]
+        }
+      ]
+    },
+    {
+      "id": "viamar",
+      "company": "Viamar Veículos, Peças e Serviços LTDA",
+      "sector": { "pt": "Automotivo", "en": "Automotive" },
+      "roles": [
+        {
+          "title": { "pt": "Analista de TI Júnior", "en": "Junior IT Analyst" },
+          "start": "2022-04",
+          "end": "2022-12",
+          "items": {
+            "pt": [
+              "Suporte ao firewall FortiGate.",
+              "Suporte e gerenciamento de servidores Linux.",
+              "Desenvolvimento de Shell Scripts.",
+              "Administração de redes Wi-Fi Ubiquiti UniFi.",
+              "Monitoramento com Zabbix e Grafana.",
+              "Testes básicos de vulnerabilidades em servidores e equipamentos de rede.",
+              "Preparação de equipamentos para novos colaboradores."
+            ],
+            "en": [
+              "FortiGate firewall support.",
+              "Linux server support and management.",
+              "Shell Script development.",
+              "Ubiquiti UniFi Wi-Fi network administration.",
+              "Monitoring with Zabbix and Grafana.",
+              "Basic vulnerability testing on servers and network equipment.",
+              "Workstation preparation for new employees."
+            ]
+          },
+          "highlights": {
+            "pt": [
+              "Firewall FortiGate e redes Wi-Fi Ubiquiti UniFi.",
+              "Servidores Linux, Shell Script e monitoramento com Zabbix e Grafana."
+            ],
+            "en": [
+              "FortiGate firewall and Ubiquiti UniFi Wi-Fi networks.",
+              "Linux servers, Shell Script and monitoring with Zabbix and Grafana."
+            ]
+          },
+          "tags": ["FortiGate", "Linux", "Shell Script", "UniFi", "Zabbix", "Grafana"]
+        }
+      ]
+    },
+    {
+      "id": "wilton-roveri",
+      "company": "Wilton Roveri — Advogados Associados",
+      "sector": { "pt": "Jurídico", "en": "Legal services" },
+      "promotion": true,
+      "roles": [
+        {
+          "title": { "pt": "Analista de TI Júnior", "en": "Junior IT Analyst" },
+          "start": "2021-08",
+          "end": "2022-04",
+          "items": {
+            "pt": [
+              "Administração e melhorias no firewall SonicWall.",
+              "Configuração de regras de NAT, IP e FQDN.",
+              "Administração de Active Directory.",
+              "Gerenciamento de DNS, DHCP, GPO, WSUS e WDS.",
+              "Administração de Print Server e File Server.",
+              "Gerenciamento de Shell Scripts e PowerShell.",
+              "Administração de rotinas de backup com Veeam Backup e HPE Data Protector.",
+              "Gerenciamento de ambientes VMware ESXi.",
+              "Suporte a servidores Debian e Red Hat Enterprise Linux."
+            ],
+            "en": [
+              "Administration and improvements of the SonicWall firewall.",
+              "Configuration of NAT, IP and FQDN-based rules.",
+              "Active Directory administration.",
+              "Management of DNS, DHCP, GPO, WSUS and WDS.",
+              "Print Server and File Server administration.",
+              "Management of Shell and PowerShell scripts.",
+              "Backup administration with Veeam Backup and HPE Data Protector.",
+              "VMware ESXi environment management.",
+              "Support for Debian and Red Hat Enterprise Linux servers."
+            ]
+          },
+          "highlights": {
+            "pt": [
+              "Firewall SonicWall, Active Directory, GPO, WSUS e WDS.",
+              "Backup com Veeam e HPE Data Protector; ambientes VMware ESXi."
+            ],
+            "en": [
+              "SonicWall firewall, Active Directory, GPO, WSUS and WDS.",
+              "Backup with Veeam and HPE Data Protector; VMware ESXi environments."
+            ]
+          },
+          "tags": ["SonicWall", "Active Directory", "PowerShell", "Veeam", "HPE Data Protector", "VMware ESXi", "Debian", "RHEL"]
+        },
+        {
+          "title": { "pt": "Assistente de TI", "en": "IT Assistant" },
+          "start": "2020-12",
+          "end": "2021-08",
+          "items": {
+            "pt": [
+              "Suporte técnico de primeiro nível.",
+              "Suporte ao Windows e Microsoft Office.",
+              "Instalação e configuração de softwares.",
+              "Preparação e manutenção de computadores.",
+              "Gerenciamento de demandas de usuários.",
+              "Auxílio aos novos integrantes da equipe de TI."
+            ],
+            "en": [
+              "First-level technical support.",
+              "Windows and Microsoft Office support.",
+              "Software installation and configuration.",
+              "Workstation preparation and maintenance.",
+              "User request management.",
+              "Onboarding support for new IT team members."
+            ]
+          },
+          "highlights": {
+            "pt": ["Suporte técnico de primeiro nível, Windows e Microsoft Office."],
+            "en": ["First-level technical support, Windows and Microsoft Office."]
+          },
+          "tags": ["Windows", "Microsoft Office", "Service Desk"]
+        }
+      ]
+    }
+  ]
+}
