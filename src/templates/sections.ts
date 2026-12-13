@@ -265,8 +265,12 @@ export function experienceSection(ctx: Ctx, full = false): string {
         ? `<div class="exp-groups">${r.groups
             .map((g: any) => `<div class="exp-group"><h5>${esc(S(g.title))}</h5><ul class="exp-list">${(L<string[]>(g.items) || []).map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`)
             .join('')}</div>`
-        : `<ul class="exp-list">${(L<string[]>(r.items) || []).map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`
-      : `<ul class="exp-list">${(L<string[]>(r.highlights) || []).map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
+        : (L<string[]>(r.items) || []).length
+          ? `<ul class="exp-list">${(L<string[]>(r.items) || []).map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`
+          : ''
+      : (L<string[]>(r.highlights) || []).length
+        ? `<ul class="exp-list">${(L<string[]>(r.highlights) || []).map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`
+        : '';
     return `
     <div class="exp-role${current ? ' is-current' : ''}">
       <p class="exp-period">${when(current, () => `<span class="current-pill">${esc(t('current'))}</span>`)}${current && !r.start ? `<span class="muted">${esc(t('startToConfirm'))}</span>` : esc(period(ctx, r.start, r.end))}</p>
@@ -283,8 +287,8 @@ export function experienceSection(ctx: Ctx, full = false): string {
       const rolesHtml = roles
         .map((r, i) => {
           const promo =
-            co.promotion && i === 0 && roles.length > 1
-              ? `<div class="promotion" role="note">${icon('arrow-up', 14)}<span>${esc(t('promotion'))}: ${esc(S(roles[1].title))} → ${esc(S(roles[0].title))}</span></div>`
+            co.promotion && i < roles.length - 1
+              ? `<div class="promotion" role="note">${icon('arrow-up', 14)}<span>${esc(t('promotion'))}: ${esc(S(roles[i + 1].title))} → ${esc(S(roles[i].title))}</span></div>`
               : '';
           return roleHtml(co, r, i === 0) + promo;
         })
@@ -354,7 +358,7 @@ export function educationSection(ctx: Ctx, full = false): string {
         <span class="status-pill status-pill--${esc(cert.status)}">${esc(S(cert.statusLabel))}</span>
       </div>
       <p class="cert-desc">${esc(S(cert.description))}</p>
-      <ol class="steps" aria-label="${passed}/${cert.steps.length}">${steps}</ol>
+      ${when(cert.steps.length, () => `<ol class="steps" aria-label="${passed}/${cert.steps.length}">${steps}</ol>`)}
       ${when(cert.credentialId, () => `<p class="muted">ID: ${esc(cert.credentialId)}</p>`)}
       ${when(cert.earnedDate, () => `<p class="muted">${esc(ctx.fmtDate(cert.earnedDate))}</p>`)}
       ${when(cert.certificateImage, () => `<a class="cert-image zoomable" href="${esc(ctx.asset(cert.certificateImage))}" data-lightbox="cert"><img src="${esc(ctx.asset(cert.certificateImage))}" alt="${esc(S(cert.fullName))}" loading="lazy"></a>`)}

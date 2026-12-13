@@ -84,12 +84,12 @@
       {
         "icon": "award",
         "label": {
-          "pt": "Certificação",
-          "en": "Certification"
+          "pt": "Certificações",
+          "en": "Certifications"
         },
         "value": {
-          "pt": "LPIC-1 · Exame 101 aprovado",
-          "en": "LPIC-1 · Exam 101 passed"
+          "pt": "AWS Cloud Practitioner · LPIC-1 101 aprovado",
+          "en": "AWS Cloud Practitioner · LPIC-1 101 passed"
         }
       }
     ]
@@ -181,8 +181,8 @@
         "en": "Career path."
       },
       "subtitle": {
-        "pt": "Desde dezembro de 2020 em tecnologia — do suporte técnico à posição de Analista de Infraestrutura Sênior.",
-        "en": "In technology since December 2020 — from technical support to Senior IT Infrastructure Analyst."
+        "pt": "Desde dezembro de 2020 em tecnologia — do suporte técnico a Analista de Infraestrutura Sênior, com duas promoções na Vonex Telecomunicações.",
+        "en": "In technology since December 2020 — from technical support to Senior IT Infrastructure Analyst, with two promotions at Vonex Telecomunicações."
       }
     },
     "education": {
@@ -330,8 +330,8 @@
           "value": "Tecnologia em Redes de Computadores — UNINOVE"
         },
         {
-          "label": "Certificação em andamento",
-          "value": "LPIC-1 · Exame 101 aprovado"
+          "label": "Certificações",
+          "value": "AWS Cloud Practitioner · LPIC-1 em andamento"
         },
         {
           "label": "Localização",
@@ -348,8 +348,8 @@
           "value": "Technologist degree in Computer Networks — UNINOVE"
         },
         {
-          "label": "Certification in progress",
-          "value": "LPIC-1 · Exam 101 passed"
+          "label": "Certifications",
+          "value": "AWS Cloud Practitioner · LPIC-1 in progress"
         },
         {
           "label": "Location",

@@ -453,7 +453,8 @@ main:focus { outline: none; }
 .course-note { font-size: .8125rem; color: var(--text-2); margin-top: 2px; }
 .course-meta { font-size: .875rem; color: var(--text-2); }
 @media (min-width: 900px) {
-  .edu-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .edu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .edu-grid > .cert--featured { grid-column: 1 / -1; }
   .course-list li { grid-template-columns: 1fr auto; align-items: baseline; }
 }
 @media (min-width: 1024px) { .section-education .edu-grid, .section-education .courses { margin-left: calc(25% + 8px); } }

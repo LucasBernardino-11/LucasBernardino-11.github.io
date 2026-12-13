@@ -2,10 +2,16 @@
   "$comment": "Formação, certificações e cursos. Para certificações: status 'earned' | 'in-progress'. Etapas (steps): status 'passed' | 'preparing' | 'scheduled'. Campos vazios são ocultados.",
   "degrees": [
     {
-      "title": { "pt": "Tecnologia em Redes de Computadores", "en": "Technologist Degree in Computer Networks" },
+      "title": {
+        "pt": "Tecnologia em Redes de Computadores",
+        "en": "Technologist Degree in Computer Networks"
+      },
       "institution": "Universidade Nove de Julho — UNINOVE",
       "end": "2024-06",
-      "type": { "pt": "Graduação tecnológica", "en": "Undergraduate (technologist) degree" }
+      "type": {
+        "pt": "Graduação tecnológica",
+        "en": "Undergraduate (technologist) degree"
+      }
     }
   ],
   "certifications": [
@@ -13,18 +19,72 @@
       "id": "lpic-1",
       "featured": true,
       "name": "LPIC-1",
-      "fullName": { "pt": "LPIC-1 — Linux Administrator", "en": "LPIC-1 — Linux Administrator" },
+      "fullName": {
+        "pt": "LPIC-1 — Linux Administrator",
+        "en": "LPIC-1 — Linux Administrator"
+      },
       "issuer": "Linux Professional Institute",
       "status": "in-progress",
-      "statusLabel": { "pt": "Em andamento", "en": "In progress" },
+      "statusLabel": {
+        "pt": "Em andamento",
+        "en": "In progress"
+      },
       "description": {
         "pt": "A certificação LPIC-1 exige a aprovação em dois exames. O exame 101 já foi aprovado; o exame 102 está em preparação.",
         "en": "LPIC-1 requires passing two exams. Exam 101 has been passed; exam 102 is in preparation."
       },
       "steps": [
-        { "code": "101", "label": { "pt": "Exame 101", "en": "Exam 101" }, "status": "passed", "statusLabel": { "pt": "Aprovado", "en": "Passed" }, "date": "" },
-        { "code": "102", "label": { "pt": "Exame 102", "en": "Exam 102" }, "status": "preparing", "statusLabel": { "pt": "Em preparação", "en": "Preparing" }, "date": "" }
+        {
+          "code": "101",
+          "label": {
+            "pt": "Exame 101",
+            "en": "Exam 101"
+          },
+          "status": "passed",
+          "statusLabel": {
+            "pt": "Aprovado",
+            "en": "Passed"
+          },
+          "date": ""
+        },
+        {
+          "code": "102",
+          "label": {
+            "pt": "Exame 102",
+            "en": "Exam 102"
+          },
+          "status": "preparing",
+          "statusLabel": {
+            "pt": "Em preparação",
+            "en": "Preparing"
+          },
+          "date": ""
+        }
       ],
+      "earnedDate": "",
+      "verificationUrl": "",
+      "credentialId": "",
+      "certificateImage": "",
+      "proofUrl": ""
+    },
+    {
+      "id": "aws-ccp",
+      "name": "AWS Cloud Practitioner",
+      "fullName": {
+        "pt": "AWS Certified Cloud Practitioner",
+        "en": "AWS Certified Cloud Practitioner"
+      },
+      "issuer": "Amazon Web Services",
+      "status": "earned",
+      "statusLabel": {
+        "pt": "Certificado · 2022",
+        "en": "Certified · 2022"
+      },
+      "description": {
+        "pt": "Certificação de nível fundamental em Cloud Computing e serviços AWS.",
+        "en": "Foundational-level certification in cloud computing and AWS services."
+      },
+      "steps": [],
       "earnedDate": "",
       "verificationUrl": "",
       "credentialId": "",
@@ -33,10 +93,40 @@
     }
   ],
   "courses": [
-    { "title": "Zabbix Avançado", "provider": "Udemy", "date": "2022-06" },
-    { "title": { "pt": "Zabbix 6.0 Academy — Monitoração do Active Directory", "en": "Zabbix 6.0 Academy — Active Directory Monitoring" }, "provider": "Zabbix 6.0 Academy", "date": "2022-06" },
-    { "title": { "pt": "Cisco CCNA 200-301 — curso preparatório", "en": "Cisco CCNA 200-301 — preparation course" }, "provider": "Udemy", "date": "2023-01", "note": { "pt": "Curso preparatório; não se trata da certificação oficial Cisco.", "en": "Preparation course; not the official Cisco certification." } },
-    { "title": "Windows Server Update Services", "provider": "Udemy", "date": "2021-11" },
-    { "title": "Windows Server", "provider": "Udemy", "date": "2021-08" }
+    {
+      "title": "Zabbix Avançado",
+      "provider": "Udemy",
+      "date": "2022-06"
+    },
+    {
+      "title": {
+        "pt": "Zabbix 6.0 Academy — Monitoração do Active Directory",
+        "en": "Zabbix 6.0 Academy — Active Directory Monitoring"
+      },
+      "provider": "Zabbix 6.0 Academy",
+      "date": "2022-06"
+    },
+    {
+      "title": {
+        "pt": "Cisco CCNA 200-301 — curso preparatório",
+        "en": "Cisco CCNA 200-301 — preparation course"
+      },
+      "provider": "Udemy",
+      "date": "2023-01",
+      "note": {
+        "pt": "Curso preparatório; não se trata da certificação oficial Cisco.",
+        "en": "Preparation course; not the official Cisco certification."
+      }
+    },
+    {
+      "title": "Windows Server Update Services",
+      "provider": "Udemy",
+      "date": "2021-11"
+    },
+    {
+      "title": "Windows Server",
+      "provider": "Udemy",
+      "date": "2021-08"
+    }
   ]
 }
