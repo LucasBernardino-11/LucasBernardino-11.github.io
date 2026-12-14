@@ -5,7 +5,7 @@ TACACS+ solves centralization. The catch is that **tac_plus**, the most widely u
 In this tutorial you'll build an integration where:
 
 - users log in to network devices with **their AD password**;
-- the **AD group** sets the privilege level (administrator or read-only);
+- the **AD group** sets the privilege level (administrator or read-only in this example, but you can add as many profiles as you need);
 - whoever leaves the group **loses access automatically**, with no one editing files;
 - local break-glass accounts keep working if AD goes down.
 
@@ -190,6 +190,48 @@ cp -p /etc/tac_plus.conf /root/tac_plus.conf.before-integration
 ```
 
 On the first run, the script creates `/etc/tacacs+/grupos_fixos.conf` with the default groups and a `netadmin` group for local break-glass accounts. That file is yours from then on: the script never overwrites it.
+
+### Need more profiles than admin and read-only?
+
+The two groups in this tutorial are just an example. You can create as many profiles as you need, such as an operations profile (level 10) or a tier-1 support profile. For each new profile:
+
+**1. Create the group in AD**, for example `tacacs-operacao`.
+
+**2. Declare the group and level** in `/etc/tacacs+/tacacs-ad-sync.conf`:
+
+```bash
+OPER_GROUP="tacacs-operacao"
+OPER_PRIV=10
+```
+
+**3. Add the group to the classification** in `tacacs-ad-sync.sh`. The order of the `elif` branches sets the priority when someone is in more than one group, so go from highest to lowest:
+
+```bash
+if pertence_ao_grupo "$grupos" "$ADMIN_GROUP"; then
+    grupo_tacacs="$ADMIN_GROUP"; admins=$((admins + 1))
+elif pertence_ao_grupo "$grupos" "$OPER_GROUP"; then
+    grupo_tacacs="$OPER_GROUP"
+elif pertence_ao_grupo "$grupos" "$READ_GROUP"; then
+    grupo_tacacs="$READ_GROUP"; leitura=$((leitura + 1))
+else
+    ...
+fi
+```
+
+**4. Set the group's privilege** in `/etc/tacacs+/grupos_fixos.conf`. That file is only generated on the first run, so the new block has to be added by hand:
+
+```text
+group = tacacs-operacao {
+    default service = permit
+    service = exec {
+        priv-lvl = 10
+    }
+}
+```
+
+**5. Run the sync** (`systemctl start tacacs-sync.service`). The script validates the syntax before applying, so a typo won't take the service down.
+
+On the device, remember to define which commands each intermediate level can run. On Cisco IOS, that's done with `privilege exec level`.
 
 ## 5. Schedule with a systemd timer
 

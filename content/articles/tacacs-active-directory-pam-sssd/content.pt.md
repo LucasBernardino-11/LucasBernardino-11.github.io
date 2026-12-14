@@ -5,7 +5,7 @@ O TACACS+ resolve a centralização. O problema é que o **tac_plus**, servidor 
 Neste tutorial, você vai montar uma integração em que:
 
 - o usuário entra no equipamento com **a mesma senha do AD**;
-- o **grupo do AD** define o nível de privilégio (administrador ou somente leitura);
+- o **grupo do AD** define o nível de privilégio (neste exemplo, administrador ou somente leitura, mas você pode criar quantos perfis quiser);
 - quem sai do grupo **perde o acesso sozinho**, sem ninguém editar arquivo;
 - contas locais de contingência continuam funcionando se o AD cair.
 
@@ -190,6 +190,48 @@ cp -p /etc/tac_plus.conf /root/tac_plus.conf.antes-da-integracao
 ```
 
 Na primeira execução, o script cria `/etc/tacacs+/grupos_fixos.conf` com os grupos padrão e um grupo `netadmin` para contas locais de contingência. Esse arquivo passa a ser seu: o script nunca o sobrescreve.
+
+### Quer mais perfis além de administrador e leitura?
+
+Os dois grupos deste tutorial são só um exemplo. Você pode criar quantos perfis precisar, por exemplo um de operação (nível 10) ou um de suporte N1. Para cada perfil novo:
+
+**1. Crie o grupo no AD**, por exemplo `tacacs-operacao`.
+
+**2. Declare o grupo e o nível** em `/etc/tacacs+/tacacs-ad-sync.conf`:
+
+```bash
+OPER_GROUP="tacacs-operacao"
+OPER_PRIV=10
+```
+
+**3. Inclua o grupo na classificação** do `tacacs-ad-sync.sh`. A ordem dos `elif` define a prioridade quando alguém está em mais de um grupo, então coloque do mais alto para o mais baixo:
+
+```bash
+if pertence_ao_grupo "$grupos" "$ADMIN_GROUP"; then
+    grupo_tacacs="$ADMIN_GROUP"; admins=$((admins + 1))
+elif pertence_ao_grupo "$grupos" "$OPER_GROUP"; then
+    grupo_tacacs="$OPER_GROUP"
+elif pertence_ao_grupo "$grupos" "$READ_GROUP"; then
+    grupo_tacacs="$READ_GROUP"; leitura=$((leitura + 1))
+else
+    ...
+fi
+```
+
+**4. Defina o privilégio do grupo** em `/etc/tacacs+/grupos_fixos.conf`. Esse arquivo só é gerado na primeira execução, então o bloco novo precisa ser acrescentado à mão:
+
+```text
+group = tacacs-operacao {
+    default service = permit
+    service = exec {
+        priv-lvl = 10
+    }
+}
+```
+
+**5. Rode a sincronização** (`systemctl start tacacs-sync.service`). O script valida a sintaxe antes de aplicar, então um erro de digitação não derruba o serviço.
+
+No equipamento, lembre de definir quais comandos cada nível intermediário pode executar. No Cisco IOS, isso é feito com `privilege exec level`.
 
 ## 5. Agendar com systemd timer
 
