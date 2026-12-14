@@ -1,3 +1,5 @@
+> **Quer montar no seu ambiente?** Veja o [tutorial passo a passo](/artigos/tacacs-active-directory-pam-sssd/).
+
 ## Contexto
 
 O acesso administrativo a switches, roteadores e firewalls costuma ficar espalhado em contas locais, difíceis de auditar e de revogar. O TACACS+ resolve a centralização, mas o **tac_plus não tem integração nativa com o Active Directory**: usuários e permissões precisam ser mantidos à mão no arquivo de configuração.

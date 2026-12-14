@@ -1,0 +1,18 @@
+{
+  "status": "published",
+  "date": "2026-12-14",
+  "category": "redes",
+  "title": {
+    "pt": "TACACS+ com Active Directory: autenticação centralizada nos equipamentos de rede, passo a passo",
+    "en": "TACACS+ with Active Directory: centralized network device authentication, step by step"
+  },
+  "description": {
+    "pt": "Como fazer o tac_plus usar a senha e os grupos do AD com PAM, SSSD e um script de sincronização — do ingresso no domínio à configuração do Cisco IOS.",
+    "en": "How to make tac_plus use AD passwords and groups with PAM, SSSD and a sync script — from joining the domain to Cisco IOS configuration."
+  },
+  "cover": {
+    "file": "images/arquitetura.png",
+    "alt": { "pt": "Diagrama da integração entre TACACS+, PAM, SSSD e Active Directory", "en": "Diagram of the integration between TACACS+, PAM, SSSD and Active Directory" }
+  },
+  "tags": ["tacacs", "active-directory", "pam", "sssd", "linux", "cisco"]
+}

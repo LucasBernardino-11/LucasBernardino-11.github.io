@@ -1,3 +1,5 @@
+> **Want to build it yourself?** Read the [step-by-step tutorial](/en/articles/tacacs-active-directory-pam-sssd/).
+
 ## Context
 
 Administrative access to switches, routers and firewalls often lives in scattered local accounts that are hard to audit and revoke. TACACS+ centralizes access, but **tac_plus has no native Active Directory integration**: users and permissions have to be maintained by hand in its configuration file.
