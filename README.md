@@ -135,6 +135,6 @@ tools/                      Geração de favicon/OG e placeholders (requer sharp
 
 ## Observações
 
-- **Fontes:** Manrope (títulos) e Inter (texto) vêm do Google Fonts com carregamento não bloqueante e fallbacks com métricas ajustadas. Para hospedar as fontes localmente, coloque os `.woff2` em `public/fonts/` e troque o `<link>` em `src/templates/layout.ts` por `@font-face` no CSS.
+- **Fonte:** Fira Sans (licença OFL), hospedada no próprio site em `public/fonts/`, sem depender do Google Fonts.
 - **Logotipos:** monocromáticos, extraídos de Simple Icons (CC0) e Font Awesome (AWS, CC BY 4.0). O Zabbix, que não tem ícone nessas bibliotecas, usa uma marca tipográfica simples. As marcas pertencem aos respectivos titulares e aparecem apenas para indicar as tecnologias usadas.
 - **Diagramas Mermaid** em artigos e cases são carregados sob demanda (jsDelivr), só nas páginas que os usam.

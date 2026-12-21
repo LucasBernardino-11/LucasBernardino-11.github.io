@@ -51,7 +51,6 @@ function header(ctx: Ctx, ref: PageRef): string {
 <header class="site-header" data-header>
   <div class="container header-inner">
     <a class="brand" href="${ctx.url('home')}" aria-label="${esc(c.site.person.displayName)} — ${esc(d.nav.home)}">
-      <span class="brand-mark" aria-hidden="true">${esc(c.site.person.initials)}</span>
       <span class="brand-name">${esc(c.site.person.displayName)}</span>
     </a>
     <nav class="main-nav" id="main-nav" aria-label="${esc(t('mainNav'))}" data-nav>
@@ -87,14 +86,14 @@ function footer(ctx: Ctx): string {
   <div class="container footer-inner">
     <div class="footer-id">
       <p class="footer-name">${esc(p.displayName)}</p>
-      <p class="footer-role">${esc(ctx.S(c.profile.hero.eyebrow))} · ${esc(ctx.S(p.location))}</p>
+      <p class="footer-role">${esc(ctx.locale === 'pt' ? 'Analista de Infraestrutura Sênior' : 'Senior IT Infrastructure Analyst')}, ${esc(ctx.S(p.location))}</p>
     </div>
     <nav class="footer-links" aria-label="Footer">
       ${social.join('')}
     </nav>
     <div class="footer-meta">
       <p>© ${year} ${esc(p.fullName)}. ${esc(t('footerRights'))}</p>
-      <a class="back-top" href="#top">${icon('arrow-up', 14)} ${esc(t('backToTop'))}</a>
+      <a class="back-top" href="#top">${esc(t('backToTop'))}</a>
     </div>
   </div>
 </footer>`;
@@ -134,8 +133,8 @@ export function layout(ctx: Ctx, page: PageMeta): string {
   ${noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
   ${when(canonical, () => `<link rel="canonical" href="${canonical}">`)}
   ${alternates}
-  <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0B0F17" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F1F2EE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121922" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
   <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.dataset.theme='dark';}catch(e){}document.documentElement.classList.add('js');})();</script>
   ${when(isHome && ctx.locale === 'pt', () => `<script>(function(){try{if(localStorage.getItem('lang')==='en'&&!/[?&]lang=pt/.test(location.search)&&!(document.referrer&&document.referrer.indexOf(location.origin)===0)){location.replace(${JSON.stringify(ctx.url('home', undefined, 'en'))});}}catch(e){}})();</script>`)}
@@ -143,10 +142,8 @@ export function layout(ctx: Ctx, page: PageMeta): string {
   <link rel="icon" href="${ctx.asset('favicon-32.png')}" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="${ctx.asset('apple-touch-icon.png')}">
   <link rel="manifest" href="${ctx.asset('site.webmanifest')}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap"></noscript>
+  <link rel="preload" href="${ctx.asset('fonts/fira-sans-regular.woff')}" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="${ctx.asset('fonts/fira-sans-extrabold.woff')}" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="${ctx.assets.css}">
   <meta property="og:type" content="${page.ogType || 'website'}">
   <meta property="og:site_name" content="${esc(p.displayName)}">

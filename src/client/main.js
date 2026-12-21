@@ -72,17 +72,34 @@ $('[data-theme-toggle]')?.addEventListener('click', () => {
 $$('[data-lang-switch]').forEach((a) => a.addEventListener('click', () => store.set('lang', a.dataset.langSwitch)));
 if (!store.get('lang')) store.set('lang', root.dataset.locale || 'pt');
 
-/* ------------------------------------------------------------- revelação */
-const reveal = $$('[data-reveal]');
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const io = new IntersectionObserver(
-    (entries) => entries.forEach((en) => {
-      if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
-    }),
-    { rootMargin: '0px 0px -8% 0px', threshold: 0.06 },
-  );
-  reveal.forEach((el) => io.observe(el));
-} else reveal.forEach((el) => el.classList.add('is-visible'));
+/* ------------------------------------------------------- topologia */
+const topo = $('[data-topo]');
+if (topo) {
+  const text = $('[data-topo-text]');
+  const nodes = $$('.topo-node', topo);
+  const links = $$('.topo-link', topo);
+  const select = (node) => {
+    nodes.forEach((n) => n.classList.toggle('is-active', n === node));
+    topo.classList.toggle('has-active', !!node);
+    links.forEach((l) => l.classList.toggle('is-active', !!node && (l.dataset.a === node.dataset.id || l.dataset.b === node.dataset.id)));
+    if (text) text.textContent = node ? node.dataset.text : text.dataset.default;
+  };
+  nodes.forEach((n) => {
+    n.addEventListener('mouseenter', () => select(n));
+    n.addEventListener('focus', () => select(n));
+    n.addEventListener('click', () => select(n));
+    n.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(n); } });
+  });
+  topo.addEventListener('mouseleave', () => select(null));
+  topo.addEventListener('focusout', (e) => { if (!topo.contains(e.relatedTarget)) select(null); });
+  // Desenha as ligações uma única vez, quando o diagrama entra na tela
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((en) => en.isIntersecting)) { topo.classList.add('is-drawn'); io.disconnect(); }
+    }, { threshold: 0.3 });
+    io.observe(topo);
+  } else topo.classList.add('is-drawn');
+}
 
 /* ------------------------------------------------------------------ cópia */
 document.addEventListener('click', async (e) => {
@@ -129,7 +146,6 @@ if (filters) {
     });
     cards.forEach((c) => {
       c.hidden = f !== '*' && c.dataset.category !== f;
-      if (!c.hidden) c.classList.add('is-visible');
     });
     // Mantém o layout editorial: o primeiro visível ocupa a largura total
     const visible = cards.filter((c) => !c.hidden);

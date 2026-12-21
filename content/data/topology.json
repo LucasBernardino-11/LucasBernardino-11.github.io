@@ -1,0 +1,203 @@
+{
+  "$comment": "Diagrama de topologia da página inicial. x/y em uma grade de 1000x440. 'icon' usa os logotipos de src/lib/icon-data.ts (vazio = só texto).",
+  "nodes": [
+    {
+      "id": "zabbix",
+      "label": "Zabbix",
+      "icon": "zabbix",
+      "x": 500,
+      "y": 220,
+      "hub": true,
+      "text": {
+        "pt": "Administração avançada: templates, triggers, SNMP, IPMI, scripts de coleta e integrações via API.",
+        "en": "Advanced administration: templates, triggers, SNMP, IPMI, collection scripts and API integrations."
+      }
+    },
+    {
+      "id": "grafana",
+      "label": "Grafana",
+      "icon": "grafana",
+      "x": 500,
+      "y": 62,
+      "text": {
+        "pt": "Dashboards sobre o Zabbix e sobre o MySQL do VoIPmonitor para acompanhar disponibilidade e chamadas.",
+        "en": "Dashboards on top of Zabbix and VoIPmonitor's MySQL to track availability and calls."
+      }
+    },
+    {
+      "id": "linux",
+      "label": "Linux",
+      "icon": "linux",
+      "x": 270,
+      "y": 220,
+      "text": {
+        "pt": "A base do dia a dia: servidores em produção, troubleshooting, bonding, bridges e integração com o Active Directory.",
+        "en": "The daily foundation: production servers, troubleshooting, bonding, bridges and Active Directory integration."
+      }
+    },
+    {
+      "id": "redhat",
+      "label": "Red Hat",
+      "icon": "redhat",
+      "x": 80,
+      "y": 150,
+      "text": {
+        "pt": "Administração de servidores RHEL em ambientes críticos.",
+        "en": "RHEL server administration in critical environments."
+      }
+    },
+    {
+      "id": "debian",
+      "label": "Debian",
+      "icon": "debian",
+      "x": 80,
+      "y": 290,
+      "text": {
+        "pt": "Servidores Debian em produção, incluindo a base dos nodes Proxmox.",
+        "en": "Debian servers in production, including the base of Proxmox nodes."
+      }
+    },
+    {
+      "id": "proxmox",
+      "label": "Proxmox",
+      "icon": "proxmox",
+      "x": 300,
+      "y": 70,
+      "text": {
+        "pt": "Clusters com alta disponibilidade, storage iSCSI e NFS e Proxmox Backup Server. Autor do ProxSentinel.",
+        "en": "High-availability clusters, iSCSI and NFS storage and Proxmox Backup Server. Author of ProxSentinel."
+      }
+    },
+    {
+      "id": "vmware",
+      "label": "VMware",
+      "icon": "vmware",
+      "x": 300,
+      "y": 370,
+      "text": {
+        "pt": "Administração de ambientes VMware e ESXi.",
+        "en": "VMware and ESXi environment administration."
+      }
+    },
+    {
+      "id": "aws",
+      "label": "AWS",
+      "icon": "aws",
+      "x": 80,
+      "y": 400,
+      "text": {
+        "pt": "AWS Certified Cloud Practitioner. EC2, S3, Route 53 e IAM.",
+        "en": "AWS Certified Cloud Practitioner. EC2, S3, Route 53 and IAM."
+      }
+    },
+    {
+      "id": "cisco",
+      "label": "Cisco",
+      "icon": "cisco",
+      "x": 720,
+      "y": 120,
+      "text": {
+        "pt": "Troubleshooting em switches e roteadores e TACACS+ integrado ao Active Directory.",
+        "en": "Switch and router troubleshooting, plus TACACS+ integrated with Active Directory."
+      }
+    },
+    {
+      "id": "fortinet",
+      "label": "Fortinet",
+      "icon": "fortinet",
+      "x": 720,
+      "y": 320,
+      "text": {
+        "pt": "FortiGate: regras, NAT e investigação de incidentes.",
+        "en": "FortiGate: rules, NAT and incident investigation."
+      }
+    },
+    {
+      "id": "sbc",
+      "label": "SBC / voz",
+      "icon": "",
+      "x": 920,
+      "y": 220,
+      "text": {
+        "pt": "Instalação de SBCs TelcoBridges e KHOMP na infraestrutura de telecom.",
+        "en": "Deploying TelcoBridges and KHOMP SBCs in telecom infrastructure."
+      }
+    },
+    {
+      "id": "python",
+      "label": "Python",
+      "icon": "python",
+      "x": 420,
+      "y": 390,
+      "text": {
+        "pt": "Scripts de coleta, integrações via API e o backend do ProxSentinel em FastAPI.",
+        "en": "Collection scripts, API integrations and ProxSentinel's FastAPI backend."
+      }
+    },
+    {
+      "id": "ansible",
+      "label": "Ansible",
+      "icon": "ansible",
+      "x": 580,
+      "y": 390,
+      "text": {
+        "pt": "Playbooks com Jinja2 e Rundeck: failover de gateway, relatórios de RAID e usuários.",
+        "en": "Playbooks with Jinja2 and Rundeck: gateway failover, RAID reports and users."
+      }
+    }
+  ],
+  "links": [
+    [
+      "zabbix",
+      "grafana"
+    ],
+    [
+      "zabbix",
+      "linux"
+    ],
+    [
+      "zabbix",
+      "proxmox"
+    ],
+    [
+      "zabbix",
+      "vmware"
+    ],
+    [
+      "zabbix",
+      "cisco"
+    ],
+    [
+      "zabbix",
+      "fortinet"
+    ],
+    [
+      "zabbix",
+      "python"
+    ],
+    [
+      "zabbix",
+      "ansible"
+    ],
+    [
+      "linux",
+      "redhat"
+    ],
+    [
+      "linux",
+      "debian"
+    ],
+    [
+      "linux",
+      "aws"
+    ],
+    [
+      "cisco",
+      "sbc"
+    ],
+    [
+      "fortinet",
+      "sbc"
+    ]
+  ]
+}

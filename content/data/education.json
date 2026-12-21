@@ -77,8 +77,8 @@
       "issuer": "Amazon Web Services",
       "status": "earned",
       "statusLabel": {
-        "pt": "Certificado · 2022",
-        "en": "Certified · 2022"
+        "pt": "Certificado em 2022",
+        "en": "Certified in 2022"
       },
       "description": {
         "pt": "Certificação de nível fundamental em Cloud Computing e serviços AWS.",

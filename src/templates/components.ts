@@ -11,18 +11,17 @@ export function sectionHead(
 ): string {
   const h = o.level === 1 ? 'h1' : 'h2';
   return `
-<div class="section-head section-head--${o.align || 'split'}" data-reveal>
-  <p class="eyebrow">${esc(o.eyebrow)}</p>
+<div class="section-head">
+  <${h} class="section-title"${attrs({ id: o.id })}>${esc(o.title)}</${h}>
   <div class="section-head-main">
-    <${h} class="section-title"${attrs({ id: o.id })}>${esc(o.title)}</${h}>
     ${when(o.subtitle, () => `<p class="section-subtitle">${esc(o.subtitle)}</p>`)}
     ${o.action || ''}
   </div>
 </div>`;
 }
 
-export function textLink(href: string, label: string, ic = 'arrow-right'): string {
-  return `<a class="text-link" href="${esc(href)}"><span>${esc(label)}</span>${icon(ic, 16)}</a>`;
+export function textLink(href: string, label: string, ic = ''): string {
+  return `<a class="text-link" href="${esc(href)}">${ic ? icon(ic, 16) : ''}<span>${esc(label)}</span></a>`;
 }
 
 export function techTags(list: string[], cls = ''): string {
@@ -72,20 +71,20 @@ export function projectCard(ctx: Ctx, p: Project, variant: 'wide' | 'half' = 'ha
     : `<div class="media-placeholder" aria-hidden="true">${icon('image', 28)}</div>`;
   const h = `h${headingLevel}`;
   return `
-<article class="project-card project-card--${variant}" data-category="${esc(p.category)}" data-reveal>
+<article class="project-card project-card--${variant}" data-category="${esc(p.category)}">
   <a class="project-media" href="${href}" tabindex="-1" aria-hidden="true">
     ${cover}
   </a>
   <div class="project-body">
     <p class="project-meta">
       <span class="category${p.category === 'observabilidade' ? ' category--accent' : ''}">${esc(categoryLabel(ctx, p.category))}</span>
-      ${when(p.date, () => `<span class="dot" aria-hidden="true">·</span><time datetime="${esc(p.date)}">${esc(ctx.fmtMonth(p.date))}</time>`)}
+      ${when(p.date, () => `<span class="sep" aria-hidden="true"></span><time datetime="${esc(p.date)}">${esc(ctx.fmtMonth(p.date))}</time>`)}
       ${when(p.status === 'draft', () => `<span class="badge-draft">${esc(ctx.t('draft'))}</span>`)}
     </p>
     <${h} class="project-title"><a href="${href}">${esc(title)}</a></${h}>
     <p class="project-desc">${esc(ctx.S(p.description))}</p>
     ${techTags(p.technologies)}
-    <a class="text-link project-cta" href="${href}" aria-label="${esc(ctx.t('viewProject'))}: ${esc(title)}"><span>${esc(ctx.t('viewProject'))}</span>${icon('arrow-right', 16)}</a>
+    <a class="text-link project-cta" href="${href}" aria-label="${esc(ctx.t('viewProject'))}: ${esc(title)}"><span>${esc(ctx.t('viewProject'))}</span></a>
   </div>
 </article>`;
 }
@@ -113,11 +112,11 @@ export function projectGrid(ctx: Ctx, list: Project[], o: { firstWide?: boolean;
 export function articleRow(ctx: Ctx, a: Article, minutes: number): string {
   const href = ctx.url('articles', a.slug);
   return `
-<article class="article-row" data-reveal>
+<article class="article-row">
   <p class="article-meta">
     <span class="category">${esc(categoryLabel(ctx, a.category, 'articles'))}</span>
-    ${when(a.date, () => `<span class="dot" aria-hidden="true">·</span><time datetime="${esc(a.date)}">${esc(ctx.fmtDate(a.date))}</time>`)}
-    <span class="dot" aria-hidden="true">·</span><span>${minutes} ${esc(ctx.t('minRead'))}</span>
+    ${when(a.date, () => `<span class="sep" aria-hidden="true"></span><time datetime="${esc(a.date)}">${esc(ctx.fmtDate(a.date))}</time>`)}
+    <span class="sep" aria-hidden="true"></span><span>${minutes} ${esc(ctx.t('minRead'))}</span>
     ${when(a.status === 'draft', () => `<span class="badge-draft">${esc(ctx.t('draft'))}</span>`)}
   </p>
   <h3 class="article-title"><a href="${href}">${esc(ctx.S(a.title))}</a></h3>
@@ -125,17 +124,51 @@ export function articleRow(ctx: Ctx, a: Article, minutes: number): string {
 </article>`;
 }
 
-/** Faixa de tecnologias com logotipos monocromáticos. */
+/** Diagrama de topologia: as tecnologias do dia a dia ligadas ao monitoramento. */
 export function techStrip(ctx: Ctx): string {
-  const { categories } = ctx.c;
-  const items = (categories.techStrip as string[])
-    .map((k) => `<li title="${esc(categories.techNames[k])}">${techIcon(k, 22)}<span>${esc(categories.techNames[k])}</span></li>`)
+  const t = ctx.c.topology;
+  const nodes = t.nodes as Array<any>;
+  const byId = new Map(nodes.map((n) => [n.id, n]));
+  const hint = ctx.S(ctx.c.profile.sections.tech.hint);
+  const hub = nodes.find((n) => n.hub);
+  const links = (t.links as string[][])
+    .map(([a, b]) => {
+      const A = byId.get(a), B = byId.get(b);
+      if (!A || !B) return '';
+      const d = Math.round(Math.hypot((A.x + B.x) / 2 - hub.x, (A.y + B.y) / 2 - hub.y));
+      const len = Math.ceil(Math.hypot(A.x - B.x, A.y - B.y));
+      return `<line class="topo-link" data-a="${a}" data-b="${b}" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" style="--len:${len};--delay:${d * 2}ms"/>`;
+    })
+    .join('');
+  const nodeSvg = nodes
+    .map((n) => {
+      const r = n.hub ? 46 : 31;
+      const s = n.hub ? 40 : 26;
+      const ic = n.icon && techIcon(n.icon, s)
+        ? techIcon(n.icon, s).replace('<svg ', `<svg x="${n.x - s / 2}" y="${n.y - s / 2}" `)
+        : `<text class="topo-abbr" x="${n.x}" y="${n.y + 5}" text-anchor="middle">${esc(n.label.split(' ')[0])}</text>`;
+      const desc = ctx.S(n.text);
+      return `<g class="topo-node${n.hub ? ' topo-node--hub' : ''}" data-id="${n.id}" data-text="${esc(desc)}" tabindex="0" role="button" aria-label="${esc(n.label)}: ${esc(desc)}">
+        <circle cx="${n.x}" cy="${n.y}" r="${r}"/>${ic}
+        <text class="topo-label" x="${n.x}" y="${n.y + r + 20}" text-anchor="middle">${esc(n.label)}</text>
+      </g>`;
+    })
+    .join('');
+  const list = nodes
+    .map((n) => `<li><span class="topo-li-name">${n.icon ? techIcon(n.icon, 18) : ''}${esc(n.label)}</span><span>${esc(ctx.S(n.text))}</span></li>`)
     .join('');
   return `
-<section class="tech-strip" aria-labelledby="tech-strip-label">
-  <div class="container tech-strip-inner">
-    <h2 class="tech-strip-label" id="tech-strip-label">${esc(ctx.S(ctx.c.profile.sections.tech.label))}</h2>
-    <ul class="tech-list">${items}</ul>
+<section class="topo" aria-labelledby="topo-title">
+  <div class="container topo-inner">
+    <div class="topo-copy">
+      <h2 class="topo-title" id="topo-title">${esc(ctx.S(ctx.c.profile.sections.tech.label))}</h2>
+      <p class="topo-text" data-topo-text data-default="${esc(hint)}" aria-live="polite">${esc(hint)}</p>
+    </div>
+    <svg class="topo-svg" viewBox="0 0 1000 460" role="group" aria-label="${esc(ctx.S(ctx.c.profile.sections.tech.label))}" data-topo>
+      <g class="topo-links">${links}</g>
+      ${nodeSvg}
+    </svg>
+    <ul class="topo-list">${list}</ul>
   </div>
 </section>`;
 }

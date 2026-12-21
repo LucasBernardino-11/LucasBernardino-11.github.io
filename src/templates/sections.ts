@@ -18,9 +18,9 @@ export function hero(ctx: Ctx): string {
   const h = c.profile.hero;
   const p = c.site.person;
   const resume = resumeHref(ctx);
-  const title = S(h.title).replace(/\.$/, '');
+  const [first, ...rest] = p.displayName.split(' ');
   const photo = p.photo
-    ? `<figure class="hero-photo" data-reveal><img${attrs({
+    ? `<figure class="hero-photo"><img${attrs({
         src: ctx.asset(p.photo),
         alt: S(p.photoAlt),
         width: 800,
@@ -34,29 +34,18 @@ export function hero(ctx: Ctx): string {
 <section class="hero${p.photo ? ' hero--photo' : ''}" aria-labelledby="hero-title">
   <div class="container hero-grid">
     <div class="hero-main">
-      <p class="hero-eyebrow" data-reveal><span class="hero-rule" aria-hidden="true"></span>${esc(S(h.eyebrow))}</p>
-      <h1 class="hero-title" id="hero-title" data-reveal>${esc(title)}<span class="accent-dot">.</span></h1>
-      <p class="hero-tagline" data-reveal>${esc(S(h.tagline))}</p>
+      <h1 class="hero-title" id="hero-title"><span>${esc(first)}</span> <span>${esc(rest.join(' '))}</span></h1>
+      <p class="hero-tagline">${esc(S(h.tagline))}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="${ctx.url('projects')}">${esc(S(h.ctaProjects))}</a>
+        ${when(resume, () => `<a class="btn btn-secondary" href="${resume}" download>${icon('download', 16)}${esc(t('downloadResume'))}</a>`)}
+      </div>
+      ${socialLinks(ctx, 'hero-social')}
+      <dl class="hero-facts">
+        ${(h.facts as any[]).map((f) => `<div><dt>${esc(S(f.label))}</dt><dd>${esc(S(f.value))}</dd></div>`).join('')}
+      </dl>
     </div>
     ${photo}
-    <div class="hero-lower" data-reveal>
-      <div class="hero-copy">
-        <p class="hero-desc">${esc(S(h.description))}</p>
-        <p class="hero-specialties" aria-label="${esc(ctx.locale === 'pt' ? 'Especialidades' : 'Specialties')}">${(h.specialties as string[])
-          .map((s) => `<span>${esc(s)}</span>`)
-          .join('<span class="slash" aria-hidden="true">/</span>')}</p>
-      </div>
-      <div class="hero-actions">
-        <div class="btn-row">
-          <a class="btn btn-primary" href="${ctx.url('projects')}">${esc(S(h.ctaProjects))}${icon('arrow-right', 16)}</a>
-          ${when(resume, () => `<a class="btn btn-secondary" href="${resume}" download>${icon('download', 16)}${esc(t('downloadResume'))}</a>`)}
-        </div>
-        ${socialLinks(ctx, 'hero-social')}
-      </div>
-    </div>
-    <dl class="hero-facts" data-reveal>
-      ${(h.facts as any[]).map((f) => `<div><dt>${icon(f.icon, 14)}<span class="sr-only">${esc(S(f.label))}</span></dt><dd>${esc(S(f.value))}</dd></div>`).join('')}
-    </dl>
   </div>
 </section>`;
 }
@@ -67,9 +56,9 @@ function projectsEmpty(ctx: Ctx): string {
   const s = c.profile.sections.projects;
   const focus = ctx.L<string[]>(c.categories.observabilityFocus) || [];
   return `
-<div class="empty-projects" data-reveal>
+<div class="empty-projects">
   <div class="empty-projects-copy">
-    <span class="empty-icon" aria-hidden="true">${icon('activity', 22)}</span>
+    
     <h3>${esc(S(s.emptyTitle))}</h3>
     <p>${esc(S(s.emptyText))}</p>
   </div>
@@ -91,7 +80,7 @@ export function projectsHome(ctx: Ctx): string {
   if (!c.projects.length) body = projectsEmpty(ctx);
   else {
     if (obs.length)
-      body += `<div class="project-group"><p class="group-label">${icon('activity', 14)}${esc(S(s.observabilityLabel))}</p>${projectGrid(ctx, obs)}</div>`;
+      body += `<div class="project-group"><p class="group-label">${esc(S(s.observabilityLabel))}</p>${projectGrid(ctx, obs)}</div>`;
     if (others.length)
       body += `<div class="project-group"><p class="group-label">${esc(S(s.otherLabel))}</p>${projectGrid(ctx, others, { firstWide: false })}</div>`;
     if (!obs.length && !others.length) body = projectGrid(ctx, c.projects.slice(0, 5));
@@ -149,20 +138,20 @@ export function aboutSection(ctx: Ctx, full = false): string {
   <div class="container">
     ${sectionHead(ctx, { eyebrow: S(s.eyebrow), title: S(s.title), id: 'about-title', level: full ? 1 : 2 })}
     <div class="about-grid">
-      <div class="about-text" data-reveal>
+      <div class="about-text">
         <p class="lead">${esc(S(a.lead))}</p>
         ${paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}
         ${when(!full, () => textLink(ctx.url('about'), t('readMore')))}
       </div>
-      <aside class="about-aside" data-reveal>
+      <aside class="about-aside">
         ${photo}
         <dl class="facts">${facts.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join('')}</dl>
         ${when(full, () => `<div class="growth-note"><p class="mini-label">${esc(S(a.growth.title))}</p><p>${esc(S(a.growth.text))}</p></div>`)}
       </aside>
     </div>
-    <ol class="principles" data-reveal>
-      ${principles.map((p, i) => `<li><span class="principle-num">0${i + 1}</span><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></li>`).join('')}
-    </ol>
+    ${when(full, () => `<ul class="principles">
+      ${principles.map((p) => `<li><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></li>`).join('')}
+    </ul>`)}
   </div>
 </section>`;
 }
@@ -178,37 +167,32 @@ function relatedCases(ctx: Ctx, area: any): string {
   const list = ctx.c.projects.filter((p) => p.category === area.projectCategory);
   if (!list.length) return '';
   return `<div class="related-cases"><p class="mini-label">${esc(ctx.S(ctx.c.profile.sections.skills.relatedCases))}</p><ul>${list
-    .map((p) => `<li><a href="${ctx.url('projects', p.slug)}">${esc(ctx.S(p.title))}${icon('arrow-up-right', 14)}</a></li>`)
+    .map((p) => `<li><a href="${ctx.url('projects', p.slug)}">${esc(ctx.S(p.title))}</a></li>`)
     .join('')}</ul></div>`;
+}
+
+function techInline(ctx: Ctx, techs: Array<{ name: string; icon?: string }>): string {
+  return `<p class="tech-inline">${techs.map((tc) => esc(tc.name)).join(', ')}</p>`;
 }
 
 function featuredArea(ctx: Ctx, area: any, full: boolean): string {
   const { S, L } = ctx;
-  const s = ctx.c.profile.sections.skills;
   const groups = (area.groups || []) as any[];
-  const groupsHtml = full
+  const items = full
     ? `<div class="skill-groups">${groups
-        .map((g) => `<div class="skill-group"><h4>${esc(S(g.title))}</h4><ul class="check-list">${(L<string[]>(g.items) || []).map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`)
+        .map((g) => `<div class="skill-group"><h4>${esc(S(g.title))}</h4><ul class="plain-list">${(L<string[]>(g.items) || []).map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`)
         .join('')}</div>`
-    : `<ul class="check-list check-list--cols">${groups
+    : `<ul class="plain-list">${groups
         .flatMap((g) => (L<string[]>(g.items) || []).slice(0, 2))
         .map((i) => `<li>${esc(i)}</li>`)
         .join('')}</ul>`;
   return `
-<article class="skill-feature" id="skill-${area.id}" data-reveal>
-  <header class="skill-feature-head">
-    <span class="skill-icon" aria-hidden="true">${icon(area.icon, 22)}</span>
-    ${when(area.kicker, () => `<p class="mini-label">${esc(S(area.kicker))}</p>`)}
-    <h3>${esc(S(area.title))}</h3>
-    <p class="skill-desc">${esc(S(area.description))}</p>
-  </header>
-  <div class="skill-feature-body">
-    <p class="mini-label">${esc(S(s.technologies))}</p>
-    ${techRow(ctx, area.technologies)}
-    <p class="mini-label">${esc(S(s.competencies))}</p>
-    ${groupsHtml}
-    ${relatedCases(ctx, area)}
-  </div>
+<article class="skill-feature" id="skill-${area.id}">
+  <h3>${esc(S(area.title))}</h3>
+  ${techInline(ctx, area.technologies)}
+  <p class="skill-desc">${esc(S(area.description))}</p>
+  ${items}
+  ${relatedCases(ctx, area)}
 </article>`;
 }
 
@@ -216,20 +200,16 @@ function compactArea(ctx: Ctx, area: any, full: boolean): string {
   const { S, L } = ctx;
   const items = L<string[]>(area.items) || [];
   return `
-<article class="skill-row" id="skill-${area.id}" data-reveal>
-  <div class="skill-row-head">
-    <span class="skill-icon skill-icon--sm" aria-hidden="true">${icon(area.icon, 18)}</span>
-    <div>
-      ${when(area.kicker, () => `<p class="mini-label">${esc(S(area.kicker))}</p>`)}
-      <h3>${esc(S(area.title))}</h3>
-    </div>
-  </div>
-  <p class="skill-desc">${esc(S(area.description))}</p>
-  ${techRow(ctx, area.technologies)}
-  ${when(full, () => `<ul class="check-list check-list--cols">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`)}
-  ${when(area.note, () => `<p class="skill-note">${icon('circle-dashed', 14)}${esc(S(area.note))}</p>`)}
-  ${when(full, () => relatedCases(ctx, area))}
-</article>`;
+<tr class="skill-row" id="skill-${area.id}">
+  <th scope="row">${esc(S(area.title))}</th>
+  <td>
+    <p class="skill-desc">${esc(S(area.description))}</p>
+    ${when(full, () => `<ul class="plain-list plain-list--cols">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`)}
+    ${when(area.note, () => `<p class="skill-note">${esc(S(area.note))}</p>`)}
+    ${when(full, () => relatedCases(ctx, area))}
+  </td>
+  <td class="skill-techs">${area.technologies.map((tc: any) => esc(tc.name)).join('<br>')}</td>
+</tr>`;
 }
 
 export function skillsSection(ctx: Ctx, full = false): string {
@@ -243,7 +223,7 @@ export function skillsSection(ctx: Ctx, full = false): string {
   <div class="container">
     ${sectionHead(ctx, { eyebrow: S(s.eyebrow), title: S(s.title), subtitle: S(s.subtitle), id: 'skills-title', level: full ? 1 : 2, action: full ? '' : textLink(ctx.url('skills'), t('viewAll')) })}
     <div class="skill-features">${featured.map((a) => featuredArea(ctx, a, full)).join('')}</div>
-    <div class="skill-rows${full ? ' skill-rows--full' : ''}">${rest.map((a) => compactArea(ctx, a, full)).join('')}</div>
+    <table class="skill-table"><tbody>${rest.map((a) => compactArea(ctx, a, full)).join('')}</tbody></table>
   </div>
 </section>`;
 }
@@ -291,13 +271,13 @@ export function experienceSection(ctx: Ctx, full = false): string {
         .map((r, i) => {
           const promo =
             co.promotion && i < roles.length - 1
-              ? `<div class="promotion" role="note">${icon('arrow-up', 14)}<span>${esc(t('promotion'))}: ${esc(S(roles[i + 1].title))} → ${esc(S(roles[i].title))}</span></div>`
+              ? `<div class="promotion" role="note">${esc(t('promotedTo'))} ${esc(S(roles[i].title))}</div>`
               : '';
           return roleHtml(co, r, i === 0) + promo;
         })
         .join('');
       return `
-  <li class="exp-item${co.featured ? ' exp-item--featured' : ''}" data-reveal>
+  <li class="exp-item${co.featured ? ' exp-item--featured' : ''}">
     <div class="exp-company">
       <h3>${esc(co.company)}</h3>
       <p class="muted">${esc(S(co.sector))}</p>
@@ -325,12 +305,11 @@ export function educationSection(ctx: Ctx, full = false): string {
   const degrees = (e.degrees as any[])
     .map(
       (d) => `
-    <article class="edu-degree" data-reveal>
-      <span class="skill-icon" aria-hidden="true">${icon('graduation-cap', 20)}</span>
+    <article class="edu-degree">
       <p class="mini-label">${esc(S(s.degree))}</p>
       <h3>${esc(S(d.title))}</h3>
       <p>${esc(d.institution)}</p>
-      <p class="muted">${esc(S(d.type))} · ${esc(ctx.locale === 'pt' ? 'Conclusão' : 'Completed')}: ${esc(ctx.fmtMonth(d.end, 'long'))}</p>
+      <p class="muted">${esc(S(d.type))}, ${esc(ctx.locale === 'pt' ? 'concluída em' : 'completed in')} ${esc(ctx.fmtMonth(d.end, 'long'))}</p>
     </article>`,
     )
     .join('');
@@ -342,7 +321,7 @@ export function educationSection(ctx: Ctx, full = false): string {
           (st, i) => `
         <li class="step step--${esc(st.status)}">
           <span class="step-marker" aria-hidden="true">${st.status === 'passed' ? icon('check', 14) : `<span>${i + 1}</span>`}</span>
-          <div><p class="step-label">${esc(S(st.label))}</p><p class="step-status">${esc(S(st.statusLabel))}${st.date ? ` · ${esc(ctx.fmtDate(st.date))}` : ''}</p></div>
+          <div><p class="step-label">${esc(S(st.label))}</p><p class="step-status">${esc(S(st.statusLabel))}${st.date ? `, ${esc(ctx.fmtDate(st.date))}` : ''}</p></div>
         </li>`,
         )
         .join('');
@@ -352,10 +331,10 @@ export function educationSection(ctx: Ctx, full = false): string {
       ].filter(Boolean);
       const passed = (cert.steps as any[]).filter((x) => x.status === 'passed').length;
       return `
-    <article class="cert${cert.featured ? ' cert--featured' : ''}" data-reveal>
+    <article class="cert${cert.featured ? ' cert--featured' : ''}">
       <div class="cert-head">
         <div>
-          <p class="mini-label">${esc(S(s.certifications))} · ${esc(cert.issuer)}</p>
+          <p class="mini-label">${esc(cert.issuer)}</p>
           <h3>${esc(S(cert.fullName))}</h3>
         </div>
         <span class="status-pill status-pill--${esc(cert.status)}">${esc(S(cert.statusLabel))}</span>
@@ -375,7 +354,7 @@ export function educationSection(ctx: Ctx, full = false): string {
       (co) => `
       <li>
         <div><p class="course-title">${esc(S(co.title))}</p>${when(co.note, () => `<p class="course-note">${esc(S(co.note))}</p>`)}</div>
-        <p class="course-meta">${esc(co.provider)} · <time datetime="${esc(co.date)}">${esc(ctx.fmtMonth(co.date))}</time></p>
+        <p class="course-meta">${esc(co.provider)}, <time datetime="${esc(co.date)}">${esc(ctx.fmtMonth(co.date))}</time></p>
       </li>`,
     )
     .join('');
@@ -388,7 +367,7 @@ export function educationSection(ctx: Ctx, full = false): string {
       ${certs}
       ${degrees}
     </div>
-    <div class="courses" data-reveal>
+    <div class="courses">
       <h3 class="mini-heading">${esc(S(s.courses))}</h3>
       <ul class="course-list">${courses}</ul>
     </div>
@@ -403,7 +382,7 @@ export function articlesSection(ctx: Ctx, minutes: Map<string, number>, full = f
   const list = full ? c.articles : c.articles.slice(0, 3);
   const body = list.length
     ? `<div class="article-list">${list.map((a) => articleRow(ctx, a, minutes.get(a.slug) || 1)).join('')}</div>`
-    : `<div class="empty-state" data-reveal>${icon('book-open', 20)}<p>${esc(S(s.emptyText))}</p></div>`;
+    : `<div class="empty-state">${icon('book-open', 20)}<p>${esc(S(s.emptyText))}</p></div>`;
   return `
 <section class="section section-articles${full ? ' page-top' : ''}" id="artigos" aria-labelledby="articles-title">
   <div class="container">
@@ -422,22 +401,22 @@ export function contactSection(ctx: Ctx, full = false): string {
   const H = full ? 'h1' : 'h2';
   return `
 <section class="section section-contact${full ? ' page-top' : ''}" id="contato" aria-labelledby="contact-title">
-  <div class="container">
-    <div class="contact-card" data-reveal>
-      <p class="eyebrow">${esc(S(s.eyebrow))}</p>
-      <${H} class="contact-title" id="contact-title">${esc(S(s.title))}</${H}>
+  <div class="container contact-grid">
+    <div>
+      <${H} class="section-title" id="contact-title">${esc(S(s.title))}</${H}>
       <p class="contact-text">${esc(S(s.text))}</p>
-      <div class="contact-email">
-        <a class="email-link" href="mailto:${esc(p.email)}">${esc(p.email)}</a>
-        <button type="button" class="btn btn-ghost btn-sm" data-copy="${esc(p.email)}" data-copied="${esc(t('emailCopied'))}">${icon('copy', 16)}<span>${esc(t('copyEmail'))}</span></button>
-      </div>
+    </div>
+    <div class="contact-main">
+      <a class="email-link" href="mailto:${esc(p.email)}">${esc(p.email)}</a>
       <div class="contact-actions">
-        <a class="btn btn-primary" href="mailto:${esc(p.email)}">${icon('mail', 16)}${esc(S(s.emailLabel))}</a>
-        ${when(c.site.social.linkedin, () => `<a class="btn btn-secondary" href="${esc(c.site.social.linkedin)}" target="_blank" rel="noopener noreferrer me">${icon('linkedin', 16)}LinkedIn</a>`)}
-        ${when(c.site.social.github, () => `<a class="btn btn-secondary" href="${esc(c.site.social.github)}" target="_blank" rel="noopener noreferrer me">${icon('github', 16)}GitHub</a>`)}
+        <button type="button" class="btn btn-secondary" data-copy="${esc(p.email)}" data-copied="${esc(t('emailCopied'))}">${icon('copy', 16)}${esc(t('copyEmail'))}</button>
         ${when(resume, () => `<a class="btn btn-secondary" href="${resume}" download>${icon('download', 16)}${esc(t('downloadResume'))}</a>`)}
       </div>
-      <p class="contact-location">${icon('map-pin', 14)}${esc(S(p.location))}</p>
+      <ul class="contact-links">
+        ${when(c.site.social.linkedin, () => `<li><a href="${esc(c.site.social.linkedin)}" target="_blank" rel="noopener noreferrer me">LinkedIn</a></li>`)}
+        ${when(c.site.social.github, () => `<li><a href="${esc(c.site.social.github)}" target="_blank" rel="noopener noreferrer me">GitHub</a></li>`)}
+        <li>${esc(S(p.location))}</li>
+      </ul>
     </div>
   </div>
 </section>`;

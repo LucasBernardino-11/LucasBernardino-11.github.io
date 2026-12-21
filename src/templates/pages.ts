@@ -185,7 +185,7 @@ export function projectPage(ctx: Ctx, p: Project, md: RenderedMarkdown | null, r
       ${breadcrumbs(ctx, crumbs)}
       <p class="project-meta">
         <span class="category${p.category === 'observabilidade' ? ' category--accent' : ''}">${esc(categoryLabel(ctx, p.category))}</span>
-        ${when(p.date, () => `<span class="dot" aria-hidden="true">·</span><time datetime="${esc(p.date)}">${esc(ctx.fmtMonth(p.date, 'long'))}</time>`)}
+        ${when(p.date, () => `<span class="sep" aria-hidden="true"></span><time datetime="${esc(p.date)}">${esc(ctx.fmtMonth(p.date, 'long'))}</time>`)}
         ${when(p.status === 'draft', () => `<span class="badge-draft">${esc(t('draft'))}</span>`)}
       </p>
       <h1 class="case-title">${esc(title)}</h1>
@@ -262,8 +262,8 @@ export function articlePage(ctx: Ctx, a: Article, md: RenderedMarkdown, minutes:
       ${breadcrumbs(ctx, crumbs)}
       <p class="project-meta">
         <span class="category">${esc(categoryLabel(ctx, a.category, 'articles'))}</span>
-        ${when(a.date, () => `<span class="dot" aria-hidden="true">·</span><time datetime="${esc(a.date)}">${esc(ctx.fmtDate(a.date))}</time>`)}
-        <span class="dot" aria-hidden="true">·</span><span>${minutes} ${esc(t('minRead'))}</span>
+        ${when(a.date, () => `<span class="sep" aria-hidden="true"></span><time datetime="${esc(a.date)}">${esc(ctx.fmtDate(a.date))}</time>`)}
+        <span class="sep" aria-hidden="true"></span><span>${minutes} ${esc(t('minRead'))}</span>
         ${when(a.status === 'draft', () => `<span class="badge-draft">${esc(t('draft'))}</span>`)}
       </p>
       <h1 class="case-title">${esc(title)}</h1>
@@ -305,10 +305,9 @@ export function notFoundPage(ctx: Ctx): string {
     body: `
 <section class="section page-top not-found">
   <div class="container">
-    <p class="eyebrow">404</p>
     <h1 class="section-title">${esc(ctx.t('notFoundTitle'))}</h1>
     <p class="section-subtitle">${esc(ctx.t('notFoundText'))}</p>
-    <div class="btn-row"><a class="btn btn-primary" href="${ctx.url('home')}">${icon('arrow-left', 16)}${esc(ctx.t('goHome'))}</a>
+    <div class="btn-row"><a class="btn btn-primary" href="${ctx.url('home')}">${esc(ctx.t('goHome'))}</a>
     <a class="btn btn-secondary" href="${ctx.url('home', undefined, ctx.other)}">${esc(ctx.c.dict[ctx.other].nav.home)} (${ctx.c.dict[ctx.other].short})</a></div>
   </div>
 </section>`,

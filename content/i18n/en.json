@@ -85,6 +85,7 @@
     "footerRights": "All rights reserved.",
     "imagePlaceholder": "Reserved for a real screenshot",
     "projectPlaceholderLabel": "Placeholder",
-    "newTab": "opens in a new tab"
+    "newTab": "opens in a new tab",
+    "promotedTo": "Promoted to"
   }
 }

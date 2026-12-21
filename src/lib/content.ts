@@ -105,6 +105,7 @@ export interface Content {
   skills: any;
   education: any;
   categories: any;
+  topology: any;
   projects: Project[];
   articles: Article[];
 }
@@ -218,6 +219,7 @@ export function loadContent(opts: { drafts: boolean }, warnings: string[]): Cont
     skills: data('skills.json'),
     education: data('education.json'),
     categories: data('categories.json'),
+    topology: data('topology.json'),
     projects: loadProjects(warnings).filter(visible).sort(byOrder),
     articles: loadArticles(warnings)
       .filter(visible)

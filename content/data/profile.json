@@ -39,8 +39,8 @@
       "en": "Lucas Bernardino."
     },
     "tagline": {
-      "pt": "Infraestrutura que conecta, monitora e transforma.",
-      "en": "Infrastructure that connects, observes and evolves."
+      "pt": "Analista de Infraestrutura Sênior. Cuido de servidores Linux e do monitoramento de ambientes de telecom que não podem parar.",
+      "en": "Senior IT Infrastructure Analyst. I look after Linux servers and the monitoring of telecom environments that can't go down."
     },
     "description": {
       "pt": "Analista de Infraestrutura Sênior com sólida experiência em Linux, observabilidade, virtualização, redes e automação, atuando na sustentação e evolução de ambientes corporativos e de missão crítica.",
@@ -55,8 +55,8 @@
       "Automation"
     ],
     "ctaProjects": {
-      "pt": "Conheça meus projetos",
-      "en": "Explore my projects"
+      "pt": "Ver projetos",
+      "en": "See projects"
     },
     "facts": [
       {
@@ -73,12 +73,12 @@
       {
         "icon": "calendar",
         "label": {
-          "pt": "Em tecnologia desde",
-          "en": "In technology since"
+          "pt": "Experiência",
+          "en": "Experience"
         },
         "value": {
-          "pt": "Em tecnologia desde 2020",
-          "en": "In technology since 2020"
+          "pt": "Em TI desde 2020",
+          "en": "In IT since 2020"
         }
       },
       {
@@ -88,8 +88,8 @@
           "en": "Certifications"
         },
         "value": {
-          "pt": "AWS Cloud Practitioner · LPIC-1 101 aprovado",
-          "en": "AWS Cloud Practitioner · LPIC-1 101 passed"
+          "pt": "AWS Cloud Practitioner e LPIC-1 em andamento",
+          "en": "AWS Cloud Practitioner, LPIC-1 in progress"
         }
       }
     ]
@@ -97,8 +97,12 @@
   "sections": {
     "tech": {
       "label": {
-        "pt": "Tecnologias do dia a dia",
-        "en": "Everyday technologies"
+        "pt": "O ambiente em que trabalho",
+        "en": "The environment I work in"
+      },
+      "hint": {
+        "pt": "O monitoramento fica no centro: é pelo Zabbix que eu enxergo o resto. Selecione uma tecnologia para ver o que faço com ela.",
+        "en": "Monitoring sits at the center: Zabbix is how I see everything else. Select a technology to see what I do with it."
       }
     },
     "projects": {
@@ -107,20 +111,20 @@
         "en": "Projects"
       },
       "title": {
-        "pt": "Experiência na prática.",
-        "en": "Hands-on experience."
+        "pt": "Projetos",
+        "en": "Projects"
       },
       "subtitle": {
-        "pt": "Projetos e soluções desenvolvidos para monitorar, automatizar e sustentar ambientes de infraestrutura tecnológica.",
-        "en": "Projects and solutions built to monitor, automate and sustain technology infrastructure environments."
+        "pt": "Ferramentas e automações que construí para monitorar, automatizar e sustentar infraestrutura em produção.",
+        "en": "Tools and automations I built to monitor, automate and run production infrastructure."
       },
       "observabilityLabel": {
-        "pt": "Observabilidade em destaque",
-        "en": "Featured: observability"
+        "pt": "Observabilidade",
+        "en": "Observability"
       },
       "otherLabel": {
-        "pt": "Outros projetos selecionados",
-        "en": "Other selected projects"
+        "pt": "Automação e redes",
+        "en": "Automation and networking"
       },
       "emptyTitle": {
         "pt": "Os primeiros cases técnicos estão em documentação.",
@@ -141,8 +145,8 @@
         "en": "About"
       },
       "title": {
-        "pt": "Sustentação, prevenção e melhoria contínua.",
-        "en": "Reliability, prevention and continuous improvement."
+        "pt": "Sobre mim",
+        "en": "About me"
       }
     },
     "skills": {
@@ -151,8 +155,8 @@
         "en": "Skills"
       },
       "title": {
-        "pt": "Onde atuo com profundidade.",
-        "en": "Where I work in depth."
+        "pt": "Competências",
+        "en": "Skills"
       },
       "subtitle": {
         "pt": "Linux e observabilidade são a base. Virtualização, redes, automação, cloud e telecomunicações completam uma atuação multidisciplinar em infraestrutura.",
@@ -177,8 +181,8 @@
         "en": "Experience"
       },
       "title": {
-        "pt": "Trajetória profissional.",
-        "en": "Career path."
+        "pt": "Trajetória",
+        "en": "Career"
       },
       "subtitle": {
         "pt": "Desde dezembro de 2020 em tecnologia — do suporte técnico a Analista de Infraestrutura Sênior, com duas promoções na Vonex Telecomunicações.",
@@ -191,8 +195,8 @@
         "en": "Education"
       },
       "title": {
-        "pt": "Formação e certificações.",
-        "en": "Education and certifications."
+        "pt": "Formação e certificações",
+        "en": "Education and certifications"
       },
       "degree": {
         "pt": "Formação acadêmica",
@@ -213,8 +217,8 @@
         "en": "Articles"
       },
       "title": {
-        "pt": "Engenharia de infraestrutura na prática.",
-        "en": "Infrastructure engineering in practice."
+        "pt": "Engenharia de infraestrutura na prática",
+        "en": "Infrastructure engineering in practice"
       },
       "subtitle": {
         "pt": "Artigos técnicos, documentações, laboratórios e soluções de troubleshooting.",
@@ -331,7 +335,7 @@
         },
         {
           "label": "Certificações",
-          "value": "AWS Cloud Practitioner · LPIC-1 em andamento"
+          "value": "AWS Cloud Practitioner e LPIC-1 em andamento"
         },
         {
           "label": "Localização",
@@ -349,7 +353,7 @@
         },
         {
           "label": "Certifications",
-          "value": "AWS Cloud Practitioner · LPIC-1 in progress"
+          "value": "AWS Cloud Practitioner, LPIC-1 in progress"
         },
         {
           "label": "Location",
