@@ -66,30 +66,6 @@
       "credentialId": "",
       "certificateImage": "",
       "proofUrl": ""
-    },
-    {
-      "id": "aws-ccp",
-      "name": "AWS Cloud Practitioner",
-      "fullName": {
-        "pt": "AWS Certified Cloud Practitioner",
-        "en": "AWS Certified Cloud Practitioner"
-      },
-      "issuer": "Amazon Web Services",
-      "status": "earned",
-      "statusLabel": {
-        "pt": "Certificado em 2022",
-        "en": "Certified in 2022"
-      },
-      "description": {
-        "pt": "Certificação de nível fundamental em Cloud Computing e serviços AWS.",
-        "en": "Foundational-level certification in cloud computing and AWS services."
-      },
-      "steps": [],
-      "earnedDate": "",
-      "verificationUrl": "",
-      "credentialId": "",
-      "certificateImage": "",
-      "proofUrl": ""
     }
   ],
   "courses": [

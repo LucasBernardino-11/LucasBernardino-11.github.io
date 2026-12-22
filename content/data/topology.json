@@ -86,8 +86,8 @@
       "x": 80,
       "y": 400,
       "text": {
-        "pt": "AWS Certified Cloud Practitioner. EC2, S3, Route 53 e IAM.",
-        "en": "AWS Certified Cloud Practitioner. EC2, S3, Route 53 and IAM."
+        "pt": "EC2, S3, Route 53 e IAM.",
+        "en": "EC2, S3, Route 53 and IAM."
       }
     },
     {
