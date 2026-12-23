@@ -88,8 +88,8 @@
           "en": "Certifications"
         },
         "value": {
-          "pt": "AWS Cloud Practitioner e LPIC-1 em andamento",
-          "en": "AWS Cloud Practitioner, LPIC-1 in progress"
+          "pt": "LPIC-1 em andamento",
+          "en": "LPIC-1 in progress"
         }
       }
     ]
@@ -335,7 +335,7 @@
         },
         {
           "label": "Certificações",
-          "value": "AWS Cloud Practitioner e LPIC-1 em andamento"
+          "value": "LPIC-1 em andamento"
         },
         {
           "label": "Localização",
@@ -353,7 +353,7 @@
         },
         {
           "label": "Certifications",
-          "value": "AWS Cloud Practitioner, LPIC-1 in progress"
+          "value": "LPIC-1 in progress"
         },
         {
           "label": "Location",
